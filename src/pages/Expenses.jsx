@@ -1,0 +1,114 @@
+import PageHeader from "../components/PageHeader";
+import { NumCell, TextCell } from "../components/Cell";
+import { amortizedMonthly, monthlyExpenseTotal, fmtRs, n } from "../lib/calc";
+
+export default function Expenses({ state, update }) {
+  const { expenseFixed, expenseMonthly } = state;
+  const amortized = amortizedMonthly(expenseFixed);
+
+  const setFixed = (id, key, value) =>
+    update("expenseFixed", (rows) => rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)));
+
+  const addFixed = () => {
+    const nextId = Math.max(0, ...expenseFixed.map((r) => r.id)) + 1;
+    update("expenseFixed", (rows) => [...rows, { id: nextId, name: "New item", annualAmount: 0, notes: "" }]);
+  };
+
+  const removeFixed = (id) => update("expenseFixed", (rows) => rows.filter((r) => r.id !== id));
+
+  const setMonthly = (id, key, value) =>
+    update("expenseMonthly", (rows) => rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)));
+
+  const addMonth = () => {
+    const nextId = Math.max(0, ...expenseMonthly.map((r) => r.id)) + 1;
+    update("expenseMonthly", (rows) => [...rows, { id: nextId, month: "New Month", rent: null, emi: null, groceries: null }]);
+  };
+
+  const removeMonth = (id) => update("expenseMonthly", (rows) => rows.filter((r) => r.id !== id));
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow="Update monthly / annually"
+        title="Expenses"
+        description="Annual items are amortised into a monthly equivalent automatically. Rent, EMI, and Groceries are logged month by month."
+      />
+
+      <div className="mb-8">
+        <h2 className="font-display text-xl text-paper mb-3">Annual / fixed items</h2>
+        <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
+          <table className="min-w-full text-[13px]">
+            <thead>
+              <tr className="border-b border-paper-3">
+                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Item</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Annual (Rs)</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Monthly equiv.</th>
+                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {expenseFixed.map((item, idx) => (
+                <tr key={item.id} className={idx % 2 ? "bg-paper-2/50" : ""}>
+                  <td className="px-2 py-1"><TextCell value={item.name} onChange={(v) => setFixed(item.id, "name", v)} /></td>
+                  <td className="px-2 py-1"><NumCell value={item.annualAmount} onChange={(v) => setFixed(item.id, "annualAmount", v)} width="w-28" /></td>
+                  <td className="px-3 py-1 text-right font-mono-tab text-ink-text/70">{fmtRs(n(item.annualAmount) / 12)}</td>
+                  <td className="px-2 py-1"><TextCell value={item.notes} onChange={(v) => setFixed(item.id, "notes", v)} /></td>
+                  <td className="px-2 py-1">
+                    <button onClick={() => removeFixed(item.id)} className="text-ink-text/30 hover:text-rust transition-colors px-1">&times;</button>
+                  </td>
+                </tr>
+              ))}
+              <tr className="border-t border-paper-3 font-semibold">
+                <td className="px-3 py-2">Total monthly equivalent</td>
+                <td></td>
+                <td className="px-3 py-2 text-right font-mono-tab text-[color:var(--color-brass)]">{fmtRs(amortized)}</td>
+                <td colSpan={2}></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button onClick={addFixed} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors">
+          + Add fixed item
+        </button>
+      </div>
+
+      <div>
+        <h2 className="font-display text-xl text-paper mb-3">Monthly expense log</h2>
+        <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
+          <table className="min-w-full text-[13px]">
+            <thead>
+              <tr className="border-b border-paper-3">
+                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Month</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Rent</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">EMI</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Groceries + Travel + Other</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Amortised annual</th>
+                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {expenseMonthly.map((e, idx) => (
+                <tr key={e.id} className={idx % 2 ? "bg-paper-2/50" : ""}>
+                  <td className="px-2 py-1"><TextCell value={e.month} onChange={(v) => setMonthly(e.id, "month", v)} width="w-28" /></td>
+                  <td className="px-2 py-1"><NumCell value={e.rent} onChange={(v) => setMonthly(e.id, "rent", v)} /></td>
+                  <td className="px-2 py-1"><NumCell value={e.emi} onChange={(v) => setMonthly(e.id, "emi", v)} /></td>
+                  <td className="px-2 py-1"><NumCell value={e.groceries} onChange={(v) => setMonthly(e.id, "groceries", v)} width="w-24" /></td>
+                  <td className="px-3 py-1 text-right font-mono-tab text-ink-text/60">{fmtRs(amortized)}</td>
+                  <td className="px-3 py-1 text-right font-mono-tab font-semibold text-[color:var(--color-brass)]">{fmtRs(monthlyExpenseTotal(e, expenseFixed))}</td>
+                  <td className="px-2 py-1">
+                    <button onClick={() => removeMonth(e.id)} className="text-ink-text/30 hover:text-rust transition-colors px-1">&times;</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <button onClick={addMonth} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors">
+          + Add month
+        </button>
+      </div>
+    </div>
+  );
+}

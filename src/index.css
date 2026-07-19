@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12161d;
+  --color-ink-2: #1b212b;
+  --color-ink-3: #262e3a;
+  --color-paper: #f5f0e3;
+  --color-paper-2: #ece3ce;
+  --color-paper-3: #ded2ae;
+  --color-brass: #b8902e;
+  --color-brass-bright: #dcb75a;
+  --color-sage: #59795a;
+  --color-rust: #9c4a3f;
+  --color-ink-text: #201c14;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.stitch-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-brass) 0px,
+    var(--color-brass) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+  height: 1px;
+  opacity: 0.55;
+}
+
+.page-shadow {
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -20px rgba(0,0,0,0.6);
+}
+
+::selection {
+  background: var(--color-brass-bright);
+  color: var(--color-ink-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

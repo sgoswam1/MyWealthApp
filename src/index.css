@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Page-level surfaces */
-  --color-paper: #f7f1e3;
-  --color-paper-2: #efe4c9;
-  --color-paper-3: #e2d3a8;
+  /* Page-level surfaces - warm, modest charcoal (not stark black/navy) */
+  --color-paper: #1a1712;
+  --color-paper-2: #241f17;
+  --color-paper-3: #362e21;
 
-  /* Card / table surfaces */
-  --color-surface: #fffdf7;
-  --color-surface-2: #f4ebd6;
-  --color-surface-3: #e7d9b6;
+  /* Card / table surfaces - lifted slightly above the page */
+  --color-surface: #221d16;
+  --color-surface-2: #2c2519;
+  --color-surface-3: #3d3423;
 
-  /* Text */
-  --color-ink: #241f16;
+  /* Text - warm ivory, not stark white */
+  --color-ink: #ede4d3;
 
   /* Accents */
-  --color-brass: #9c7a24;
-  --color-brass-bright: #b8912f;
-  --color-sage: #4b7a52;
-  --color-rust: #a24b3c;
+  --color-brass: #cc9c44;
+  --color-brass-bright: #e3b862;
+  --color-sage: #83a888;
+  --color-rust: #cd8877;
 
   --font-display: "Fraunces", serif;
   --font-body: "Inter", sans-serif;
@@ -34,10 +34,12 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.005em;
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 .font-mono-tab {
@@ -54,20 +56,24 @@ body {
     transparent 11px
   );
   height: 1px;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
+/* Card elevation - a soft lift off the page, with a faint top highlight */
 .page-shadow {
-  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 24px -16px rgba(36,31,22,0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.045) inset,
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 16px 32px -18px rgba(0, 0, 0, 0.65);
 }
 
 ::selection {
   background: var(--color-brass-bright);
-  color: #fffdf7;
+  color: #1a1712;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brass);
+  outline: 2px solid var(--color-brass-bright);
   outline-offset: 2px;
 }
 

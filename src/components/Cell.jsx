@@ -12,7 +12,7 @@ export function NumCell({ value, onChange, placeholder = "\u2014", width = "w-20
                   text-ink placeholder:text-ink/30
                   ${disabled
                     ? "bg-transparent cursor-default opacity-70"
-                    : "bg-white hover:border-brass/40 focus:border-brass focus:bg-white"}`}
+                    : "bg-surface-2/70 hover:border-brass/40 focus:border-brass focus:bg-surface-2"}`}
     />
   );
 }
@@ -30,7 +30,7 @@ export function TextCell({ value, onChange, placeholder = "\u2014", width = "w-f
                   text-ink placeholder:text-ink/30
                   ${disabled
                     ? "bg-transparent cursor-default opacity-70"
-                    : "bg-white hover:border-brass/40 focus:border-brass focus:bg-white"}`}
+                    : "bg-surface-2/70 hover:border-brass/40 focus:border-brass focus:bg-surface-2"}`}
     />
   );
 }

@@ -28,7 +28,7 @@ export default function Insights({ state }) {
         description={`A plain-language read on your ${latest.month} position, built from what's already in Monthly Tracker, Expenses, and Insurance \u2014 no extra data entry needed.`}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         <InsightCard
           eyebrow="Portfolio mix"
           headline={growthPct === null ? "\u2014" : `${Math.round(growthPct * 100)}% growth`}

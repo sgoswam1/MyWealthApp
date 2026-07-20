@@ -1,10 +1,10 @@
 export default function EditBar({ editing, onEdit, onSave, onReset }) {
   return (
-    <div className="flex items-center gap-2 mb-4">
+    <div className="flex items-center gap-2.5 mb-5">
       {!editing ? (
         <button
           onClick={onEdit}
-          className="font-body text-sm bg-brass hover:bg-brass-bright text-white px-4 py-2 rounded-sm font-medium transition-colors"
+          className="font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors"
         >
           Edit
         </button>
@@ -12,13 +12,13 @@ export default function EditBar({ editing, onEdit, onSave, onReset }) {
         <>
           <button
             onClick={onSave}
-            className="font-body text-sm bg-sage hover:brightness-110 text-white px-4 py-2 rounded-sm font-medium transition-colors"
+            className="font-body text-sm bg-sage hover:brightness-110 text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors"
           >
             Save changes
           </button>
           <button
             onClick={onReset}
-            className="font-body text-sm bg-transparent border border-ink/25 hover:border-ink/50 text-ink/70 hover:text-ink px-4 py-2 rounded-sm font-medium transition-colors"
+            className="font-body text-sm bg-transparent border border-ink/25 hover:border-ink/45 text-ink/70 hover:text-ink px-4 py-2 rounded-sm font-medium transition-colors"
           >
             Reset to last saved
           </button>

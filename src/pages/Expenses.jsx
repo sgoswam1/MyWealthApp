@@ -45,7 +45,7 @@ export default function Expenses({ state, update }) {
 
       <div className="mb-8">
         <h2 className="font-display text-xl text-ink mb-3">Annual / fixed items</h2>
-        <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
+        <div className="bg-surface rounded-md border border-surface-3 overflow-x-auto page-shadow">
           <table className="min-w-full text-[13px]">
             <thead>
               <tr className="border-b border-surface-3">
@@ -78,7 +78,7 @@ export default function Expenses({ state, update }) {
           </table>
         </div>
         {editing && (
-          <button onClick={addFixed} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors">
+          <button onClick={addFixed} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors">
             + Add fixed item
           </button>
         )}
@@ -86,7 +86,7 @@ export default function Expenses({ state, update }) {
 
       <div>
         <h2 className="font-display text-xl text-ink mb-3">Monthly expense log</h2>
-        <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
+        <div className="bg-surface rounded-md border border-surface-3 overflow-x-auto page-shadow">
           <table className="min-w-full text-[13px]">
             <thead>
               <tr className="border-b border-surface-3">
@@ -117,7 +117,7 @@ export default function Expenses({ state, update }) {
           </table>
         </div>
         {editing && (
-          <button onClick={addMonth} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors">
+          <button onClick={addMonth} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors">
             + Add month
           </button>
         )}

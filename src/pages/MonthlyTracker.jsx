@@ -65,7 +65,7 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
+      <div className="bg-surface rounded-md border border-surface-3 overflow-x-auto page-shadow">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
             <tr className="border-b border-surface-3">
@@ -133,7 +133,7 @@ export default function MonthlyTracker({ state, update }) {
       {editing && (
         <button
           onClick={addMonth}
-          className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors"
+          className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors"
         >
           + Add month
         </button>

@@ -68,7 +68,7 @@ export default function Dashboard({ state }) {
         description="A running account of what you own, what you owe, and where it's going. Update Monthly Tracker each month and every figure here follows."
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
         <KpiCard label="Net Worth" value={fmtL(latest.net)} tone="brass" />
         <KpiCard label="Total Assets" value={fmtL(latest.assets)} />
         <KpiCard label="Loan Outstanding" value={fmtL(latest.loanOutstanding)} tone="rust" />
@@ -84,7 +84,7 @@ export default function Dashboard({ state }) {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
         <ChartCard title="Net worth trend" note="Rs Lakhs" className="lg:col-span-2">
           <NetWorthTrendChart data={netWorthTrend} />
         </ChartCard>
@@ -93,7 +93,7 @@ export default function Dashboard({ state }) {
         </ChartCard>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
         <ChartCard title="Latest month expenses" note={latest.month}>
           <ExpensePieChart data={expenseSplit} />
         </ChartCard>
@@ -105,7 +105,7 @@ export default function Dashboard({ state }) {
         </ChartCard>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <ChartCard title="MF & Stocks: invested vs profit" note={latest.month}>
           <InvestedProfitBarChart data={investedProfit} />
         </ChartCard>

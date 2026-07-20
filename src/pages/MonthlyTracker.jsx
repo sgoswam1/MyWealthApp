@@ -1,36 +1,46 @@
 import PageHeader from "../components/PageHeader";
+import EditBar from "../components/EditBar";
 import { NumCell, TextCell } from "../components/Cell";
+import { useEditableDraft } from "../lib/useEditableDraft";
 import { totalAssets, netWorth, mfProfit, stocksProfit, fmtL } from "../lib/calc";
 
+// Ordered so Mutual Funds / Invested / Profit sit together, and Stocks / Invested / Profit sit together.
 const COLS = [
-  { key: "month", label: "Month", type: "text" },
-  { key: "propertyTracked", label: "Property (Tracked)" },
-  { key: "propertyOther", label: "Property (Other)" },
-  { key: "mf", label: "Mutual Funds" },
-  { key: "stocks", label: "Stocks" },
-  { key: "ppf", label: "PPF" },
-  { key: "epf", label: "EPF" },
-  { key: "bankFd", label: "Bank FD" },
-  { key: "emergencyFund", label: "Emergency Fund" },
-  { key: "backupSalary", label: "Backup Salary" },
-  { key: "loanOutstanding", label: "Loan Outstanding" },
-  { key: "salaryIncome", label: "Salary Income" },
-  { key: "otherInflow", label: "Other Inflow" },
-  { key: "mfInvested", label: "MF Invested Amount" },
-  { key: "stocksInvested", label: "Stocks Invested Amount" },
+  { key: "month", label: "Month", type: "text", sticky: true },
+  { key: "propertyTracked", label: "Property (Tracked)", type: "number" },
+  { key: "propertyOther", label: "Property (Other)", type: "number" },
+  { key: "mf", label: "Mutual Funds", type: "number" },
+  { key: "mfInvested", label: "MF Invested", type: "number" },
+  { key: "mfProfit", label: "MF Profit", type: "computed", compute: mfProfit },
+  { key: "stocks", label: "Stocks", type: "number" },
+  { key: "stocksInvested", label: "Stocks Invested", type: "number" },
+  { key: "stocksProfit", label: "Stocks Profit", type: "computed", compute: stocksProfit },
+  { key: "ppf", label: "PPF", type: "number" },
+  { key: "epf", label: "EPF", type: "number" },
+  { key: "bankFd", label: "Bank FD", type: "number" },
+  { key: "emergencyFund", label: "Emergency Fund", type: "number" },
+  { key: "backupSalary", label: "Backup Salary", type: "number" },
+  { key: "loanOutstanding", label: "Loan Outstanding", type: "number" },
+  { key: "salaryIncome", label: "Salary Income", type: "number" },
+  { key: "otherInflow", label: "Other Inflow", type: "number" },
+  { key: "totalAssets", label: "Total Assets", type: "computed", compute: totalAssets },
+  { key: "netWorth", label: "Net Worth", type: "computed", compute: netWorth, emphasize: true },
 ];
 
 export default function MonthlyTracker({ state, update }) {
-  const { monthly } = state;
+  const { editing, draft, setDraft, startEdit, reset, save } = useEditableDraft(
+    state.monthly,
+    (d) => update("monthly", d)
+  );
 
   const setField = (id, key, value) => {
-    update("monthly", (rows) => rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)));
+    setDraft((rows) => rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)));
   };
 
   const addMonth = () => {
-    const nextId = Math.max(0, ...monthly.map((r) => r.id)) + 1;
-    const last = monthly[monthly.length - 1];
-    update("monthly", (rows) => [
+    const nextId = Math.max(0, ...draft.map((r) => r.id)) + 1;
+    const last = draft[draft.length - 1];
+    setDraft((rows) => [
       ...rows,
       {
         id: nextId, month: "New Month",
@@ -43,71 +53,91 @@ export default function MonthlyTracker({ state, update }) {
     ]);
   };
 
-  const removeMonth = (id) => {
-    update("monthly", (rows) => rows.filter((r) => r.id !== id));
-  };
+  const removeMonth = (id) => setDraft((rows) => rows.filter((r) => r.id !== id));
 
   return (
     <div>
       <PageHeader
         eyebrow="Update monthly"
         title="Monthly Tracker"
-        description="Type your asset balances, loan, income, and invested amounts here (mono figures). Total Assets, Net Worth, and Profit columns calculate themselves and feed the Ledger dashboard."
+        description="Hit Edit to unlock the table, type your figures, then Save. Profit, Total Assets, and Net Worth calculate themselves."
       />
 
+      <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
+
       <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
-        <table className="min-w-max text-[13px]">
+        <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
             <tr className="border-b border-paper-3">
               {COLS.map((c) => (
-                <th key={c.key} className="text-right font-body font-semibold text-ink-text/70 px-2 py-2 whitespace-nowrap text-[11px] uppercase tracking-wide">
+                <th
+                  key={c.key}
+                  className={`text-right font-body font-semibold text-ink-text/70 px-2 py-2 whitespace-nowrap text-[11px] uppercase tracking-wide
+                    ${c.sticky ? "sticky left-0 z-20 bg-paper text-left shadow-[2px_0_4px_rgba(0,0,0,0.06)]" : ""}`}
+                >
                   {c.label}
                 </th>
               ))}
-              <th className="px-2 py-2 text-right text-[11px] uppercase tracking-wide text-ink-text/70">Total Assets</th>
-              <th className="px-2 py-2 text-right text-[11px] uppercase tracking-wide text-ink-text/70">Net Worth</th>
-              <th className="px-2 py-2 text-right text-[11px] uppercase tracking-wide text-ink-text/70">MF Profit</th>
-              <th className="px-2 py-2 text-right text-[11px] uppercase tracking-wide text-ink-text/70">Stocks Profit</th>
               <th className="px-2 py-2"></th>
             </tr>
           </thead>
           <tbody>
-            {monthly.map((r, idx) => (
-              <tr key={r.id} className={idx % 2 ? "bg-paper-2/50" : ""}>
-                {COLS.map((c) => (
-                  <td key={c.key} className="px-1 py-1">
-                    {c.type === "text" ? (
-                      <TextCell value={r[c.key]} onChange={(v) => setField(r.id, c.key, v)} width="w-32" />
-                    ) : (
-                      <NumCell value={r[c.key]} onChange={(v) => setField(r.id, c.key, v)} />
+            {draft.map((r, idx) => {
+              const rowBg = idx % 2 ? "bg-paper-2/50" : "bg-paper/95";
+              return (
+                <tr key={r.id}>
+                  {COLS.map((c) => {
+                    if (c.type === "computed") {
+                      const val = c.compute(r);
+                      return (
+                        <td
+                          key={c.key}
+                          className={`px-2 py-1 text-right font-mono-tab whitespace-nowrap ${rowBg}
+                            ${c.emphasize ? "font-semibold text-[color:var(--color-brass)]" : "text-ink-text/70"}`}
+                        >
+                          {fmtL(val)}
+                        </td>
+                      );
+                    }
+                    return (
+                      <td
+                        key={c.key}
+                        className={`px-1 py-1 ${c.sticky ? `sticky left-0 z-10 ${rowBg} shadow-[2px_0_4px_rgba(0,0,0,0.06)]` : rowBg}`}
+                      >
+                        {c.type === "text" ? (
+                          <TextCell value={r[c.key]} onChange={(v) => setField(r.id, c.key, v)} width="w-32" disabled={!editing} />
+                        ) : (
+                          <NumCell value={r[c.key]} onChange={(v) => setField(r.id, c.key, v)} disabled={!editing} />
+                        )}
+                      </td>
+                    );
+                  })}
+                  <td className={`px-2 py-1 ${rowBg}`}>
+                    {editing && (
+                      <button
+                        onClick={() => removeMonth(r.id)}
+                        aria-label={`Remove ${r.month}`}
+                        className="text-ink-text/30 hover:text-rust transition-colors px-1"
+                      >
+                        &times;
+                      </button>
                     )}
                   </td>
-                ))}
-                <td className="px-2 py-1 text-right font-mono-tab text-ink-text/80 whitespace-nowrap">{fmtL(totalAssets(r))}</td>
-                <td className="px-2 py-1 text-right font-mono-tab font-semibold text-[color:var(--color-brass)] whitespace-nowrap">{fmtL(netWorth(r))}</td>
-                <td className="px-2 py-1 text-right font-mono-tab text-ink-text/70 whitespace-nowrap">{fmtL(mfProfit(r))}</td>
-                <td className="px-2 py-1 text-right font-mono-tab text-ink-text/70 whitespace-nowrap">{fmtL(stocksProfit(r))}</td>
-                <td className="px-2 py-1">
-                  <button
-                    onClick={() => removeMonth(r.id)}
-                    aria-label={`Remove ${r.month}`}
-                    className="text-ink-text/30 hover:text-rust transition-colors px-1"
-                  >
-                    &times;
-                  </button>
-                </td>
-              </tr>
-            ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
 
-      <button
-        onClick={addMonth}
-        className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors"
-      >
-        + Add month
-      </button>
+      {editing && (
+        <button
+          onClick={addMonth}
+          className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-ink px-4 py-2 rounded-sm font-medium transition-colors"
+        >
+          + Add month
+        </button>
+      )}
     </div>
   );
 }

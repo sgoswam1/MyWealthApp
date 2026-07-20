@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLedgerStore } from "./lib/storage";
+import { exportWorkbook } from "./lib/exportExcel";
 import { seedMonthly, seedExpenseFixed, seedExpenseMonthly, seedInsurance } from "./data/seed";
 import Dashboard from "./pages/Dashboard";
 import MonthlyTracker from "./pages/MonthlyTracker";
@@ -33,12 +34,20 @@ export default function App() {
               <div className="text-[10px] uppercase tracking-[0.3em] text-brass-bright/70 font-body">Personal Ledger</div>
               <div className="font-display italic text-2xl text-paper -mt-0.5">Wealth &amp; Household Account</div>
             </div>
-            <button
-              onClick={() => { if (confirm("Reset all data back to the original sample? This clears anything you've typed.")) resetAll(); }}
-              className="text-[11px] text-paper/40 hover:text-paper/70 font-body underline underline-offset-2 transition-colors"
-            >
-              Reset to sample data
-            </button>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => exportWorkbook(state)}
+                className="text-[11px] text-brass-bright/90 hover:text-brass-bright font-body font-medium border border-brass/40 hover:border-brass/70 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                Export to Excel
+              </button>
+              <button
+                onClick={() => { if (confirm("Reset all data back to the original sample? This clears anything you've typed.")) resetAll(); }}
+                className="text-[11px] text-paper/40 hover:text-paper/70 font-body underline underline-offset-2 transition-colors"
+              >
+                Reset to sample data
+              </button>
+            </div>
           </div>
 
           <nav className="flex gap-1 mt-5 -mb-px overflow-x-auto">

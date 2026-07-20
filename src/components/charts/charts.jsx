@@ -3,16 +3,16 @@ import {
   PieChart, Pie, Cell, BarChart, Bar, Legend,
 } from "recharts";
 
-const INK_TEXT = "#201c14";
-const BRASS = "#b8902e";
-const SAGE = "#59795a";
-const RUST = "#9c4a3f";
-const GRID = "#ded2ae";
+const INK_TEXT = "#241f16";
+const BRASS = "#9c7a24";
+const SAGE = "#4b7a52";
+const RUST = "#a24b3c";
+const GRID = "#e2d3a8";
 
-export const PIE_COLORS = ["#b8902e", "#59795a", "#9c4a3f", "#6b7fa3", "#8a7ca8", "#c98f4e", "#4f8a8b", "#a3763f", "#7d8f69"];
+export const PIE_COLORS = ["#9c7a24", "#4b7a52", "#a24b3c", "#5b7ca3", "#8a7ca8", "#c98f4e", "#4f8a8b", "#8a6a35", "#6f8a5f"];
 
 const tooltipStyle = {
-  background: "#f5f0e3",
+  background: "#fffdf7",
   border: `1px solid ${GRID}`,
   borderRadius: 2,
   fontFamily: "IBM Plex Mono, monospace",
@@ -22,7 +22,7 @@ const tooltipStyle = {
 
 function Empty({ label }) {
   return (
-    <div className="h-full flex items-center justify-center text-ink-text/40 text-sm font-body italic">
+    <div className="h-full flex items-center justify-center text-ink/40 text-sm font-body italic">
       {label}
     </div>
   );

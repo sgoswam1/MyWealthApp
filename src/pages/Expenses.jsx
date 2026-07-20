@@ -44,31 +44,31 @@ export default function Expenses({ state, update }) {
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
       <div className="mb-8">
-        <h2 className="font-display text-xl text-paper mb-3">Annual / fixed items</h2>
-        <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
+        <h2 className="font-display text-xl text-ink mb-3">Annual / fixed items</h2>
+        <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
           <table className="min-w-full text-[13px]">
             <thead>
-              <tr className="border-b border-paper-3">
-                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Item</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Annual (Rs)</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Monthly equiv.</th>
-                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Notes</th>
+              <tr className="border-b border-surface-3">
+                <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Item</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Annual (Rs)</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Monthly equiv.</th>
+                <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Notes</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               {draft.fixed.map((item, idx) => (
-                <tr key={item.id} className={idx % 2 ? "bg-paper-2/50" : ""}>
+                <tr key={item.id} className={idx % 2 ? "bg-surface-2/60" : ""}>
                   <td className="px-2 py-1"><TextCell value={item.name} onChange={(v) => setFixed(item.id, "name", v)} disabled={!editing} /></td>
                   <td className="px-2 py-1"><NumCell value={item.annualAmount} onChange={(v) => setFixed(item.id, "annualAmount", v)} width="w-28" disabled={!editing} /></td>
-                  <td className="px-3 py-1 text-right font-mono-tab text-ink-text/70">{fmtRs(n(item.annualAmount) / 12)}</td>
+                  <td className="px-3 py-1 text-right font-mono-tab text-ink/70">{fmtRs(n(item.annualAmount) / 12)}</td>
                   <td className="px-2 py-1"><TextCell value={item.notes} onChange={(v) => setFixed(item.id, "notes", v)} disabled={!editing} /></td>
                   <td className="px-2 py-1">
-                    {editing && <button onClick={() => removeFixed(item.id)} className="text-ink-text/30 hover:text-rust transition-colors px-1">&times;</button>}
+                    {editing && <button onClick={() => removeFixed(item.id)} className="text-ink/30 hover:text-rust transition-colors px-1">&times;</button>}
                   </td>
                 </tr>
               ))}
-              <tr className="border-t border-paper-3 font-semibold">
+              <tr className="border-t border-surface-3 font-semibold">
                 <td className="px-3 py-2">Total monthly equivalent</td>
                 <td></td>
                 <td className="px-3 py-2 text-right font-mono-tab text-[color:var(--color-brass)]">{fmtRs(amortized)}</td>
@@ -85,31 +85,31 @@ export default function Expenses({ state, update }) {
       </div>
 
       <div>
-        <h2 className="font-display text-xl text-paper mb-3">Monthly expense log</h2>
-        <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
+        <h2 className="font-display text-xl text-ink mb-3">Monthly expense log</h2>
+        <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
           <table className="min-w-full text-[13px]">
             <thead>
-              <tr className="border-b border-paper-3">
-                <th className="text-left font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Month</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Rent</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">EMI</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Groceries + Travel + Other</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Amortised annual</th>
-                <th className="text-right font-body font-semibold text-ink-text/70 px-3 py-2 text-[11px] uppercase tracking-wide">Total</th>
+              <tr className="border-b border-surface-3">
+                <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Month</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Rent</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">EMI</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Groceries + Travel + Other</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Amortised annual</th>
+                <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Total</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               {draft.monthly.map((e, idx) => (
-                <tr key={e.id} className={idx % 2 ? "bg-paper-2/50" : ""}>
+                <tr key={e.id} className={idx % 2 ? "bg-surface-2/60" : ""}>
                   <td className="px-2 py-1"><TextCell value={e.month} onChange={(v) => setMonthly(e.id, "month", v)} width="w-28" disabled={!editing} /></td>
                   <td className="px-2 py-1"><NumCell value={e.rent} onChange={(v) => setMonthly(e.id, "rent", v)} disabled={!editing} /></td>
                   <td className="px-2 py-1"><NumCell value={e.emi} onChange={(v) => setMonthly(e.id, "emi", v)} disabled={!editing} /></td>
                   <td className="px-2 py-1"><NumCell value={e.groceries} onChange={(v) => setMonthly(e.id, "groceries", v)} width="w-24" disabled={!editing} /></td>
-                  <td className="px-3 py-1 text-right font-mono-tab text-ink-text/60">{fmtRs(amortized)}</td>
+                  <td className="px-3 py-1 text-right font-mono-tab text-ink/60">{fmtRs(amortized)}</td>
                   <td className="px-3 py-1 text-right font-mono-tab font-semibold text-[color:var(--color-brass)]">{fmtRs(monthlyExpenseTotal(e, draft.fixed))}</td>
                   <td className="px-2 py-1">
-                    {editing && <button onClick={() => removeMonth(e.id)} className="text-ink-text/30 hover:text-rust transition-colors px-1">&times;</button>}
+                    {editing && <button onClick={() => removeMonth(e.id)} className="text-ink/30 hover:text-rust transition-colors px-1">&times;</button>}
                   </td>
                 </tr>
               ))}

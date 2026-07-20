@@ -65,15 +65,15 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="bg-paper/95 rounded-sm border border-paper-3/60 overflow-x-auto page-shadow">
+      <div className="bg-surface rounded-sm border border-surface-3 overflow-x-auto page-shadow">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
-            <tr className="border-b border-paper-3">
+            <tr className="border-b border-surface-3">
               {COLS.map((c) => (
                 <th
                   key={c.key}
-                  className={`text-right font-body font-semibold text-ink-text/70 px-2 py-2 whitespace-nowrap text-[11px] uppercase tracking-wide
-                    ${c.sticky ? "sticky left-0 z-20 bg-paper text-left shadow-[2px_0_4px_rgba(0,0,0,0.06)]" : ""}`}
+                  className={`text-right font-body font-semibold text-ink/70 px-2 py-2 whitespace-nowrap text-[11px] uppercase tracking-wide
+                    ${c.sticky ? "sticky left-0 z-20 bg-surface text-left shadow-[2px_0_4px_rgba(0,0,0,0.06)]" : ""}`}
                 >
                   {c.label}
                 </th>
@@ -83,7 +83,7 @@ export default function MonthlyTracker({ state, update }) {
           </thead>
           <tbody>
             {draft.map((r, idx) => {
-              const rowBg = idx % 2 ? "bg-paper-2/50" : "bg-paper/95";
+              const rowBg = idx % 2 ? "bg-surface-2/60" : "bg-surface";
               return (
                 <tr key={r.id}>
                   {COLS.map((c) => {
@@ -93,7 +93,7 @@ export default function MonthlyTracker({ state, update }) {
                         <td
                           key={c.key}
                           className={`px-2 py-1 text-right font-mono-tab whitespace-nowrap ${rowBg}
-                            ${c.emphasize ? "font-semibold text-[color:var(--color-brass)]" : "text-ink-text/70"}`}
+                            ${c.emphasize ? "font-semibold text-[color:var(--color-brass)]" : "text-ink/70"}`}
                         >
                           {fmtL(val)}
                         </td>
@@ -117,7 +117,7 @@ export default function MonthlyTracker({ state, update }) {
                       <button
                         onClick={() => removeMonth(r.id)}
                         aria-label={`Remove ${r.month}`}
-                        className="text-ink-text/30 hover:text-rust transition-colors px-1"
+                        className="text-ink/30 hover:text-rust transition-colors px-1"
                       >
                         &times;
                       </button>

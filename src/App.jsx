@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper">
-      <header className="border-b border-paper-3 bg-paper sticky top-0 z-10">
+      <header className="border-b border-paper-3 bg-paper sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 md:px-8 pt-7 pb-0">
           <div className="flex items-baseline justify-between">
             <div>

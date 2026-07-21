@@ -1,6 +1,6 @@
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  PieChart, Pie, Cell, BarChart, Bar, Legend,
+  PieChart, Pie, Cell, BarChart, Bar, Legend, LabelList,
 } from "recharts";
 
 const INK_TEXT = "#ede4d3";
@@ -20,6 +20,8 @@ const tooltipStyle = {
   color: INK_TEXT,
 };
 
+const labelStyle = { fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono", fontWeight: 500 };
+
 function Empty({ label }) {
   return (
     <div className="h-full flex items-center justify-center text-ink/40 text-sm font-body italic">
@@ -28,16 +30,29 @@ function Empty({ label }) {
   );
 }
 
+// Compact pie label: "value (pct%)" placed just outside each slice
+function pieLabel(formatValue) {
+  return ({ name, value, percent }) =>
+    percent > 0.02 ? `${formatValue(value)} (${Math.round(percent * 100)}%)` : "";
+}
+
 export function NetWorthTrendChart({ data }) {
   if (!data.length) return <Empty label="Add months to see the trend" />;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 22, right: 16, left: -12, bottom: 0 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} interval="preserveStartEnd" />
         <YAxis tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${v}L`} />
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`\u20b9${v.toFixed(2)}L`, "Net worth"]} />
-        <Line type="monotone" dataKey="netWorth" stroke={BRASS} strokeWidth={2.5} dot={{ r: 3, fill: BRASS }} activeDot={{ r: 5 }} />
+        <Line type="monotone" dataKey="netWorth" stroke={BRASS} strokeWidth={2.5} dot={{ r: 3, fill: BRASS }} activeDot={{ r: 5 }}>
+          <LabelList
+            dataKey="netWorth"
+            position="top"
+            formatter={(v) => `\u20b9${Number(v).toFixed(1)}L`}
+            style={labelStyle}
+          />
+        </Line>
       </LineChart>
     </ResponsiveContainer>
   );
@@ -48,7 +63,17 @@ export function AllocationPieChart({ data }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart>
-        <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius="75%" paddingAngle={1}>
+        <Pie
+          data={data}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          outerRadius="62%"
+          paddingAngle={1}
+          label={pieLabel((v) => `\u20b9${v.toFixed(1)}L`)}
+          labelLine={{ stroke: GRID, strokeWidth: 1 }}
+        >
           {data.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
         </Pie>
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => `\u20b9${v.toFixed(2)}L`} />
@@ -63,7 +88,17 @@ export function ExpensePieChart({ data }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart>
-        <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius="75%" paddingAngle={1}>
+        <Pie
+          data={data}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          outerRadius="62%"
+          paddingAngle={1}
+          label={pieLabel((v) => `\u20b9${Math.round(v).toLocaleString("en-IN")}`)}
+          labelLine={{ stroke: GRID, strokeWidth: 1 }}
+        >
           {data.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
         </Pie>
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => `\u20b9${Math.round(v).toLocaleString("en-IN")}`} />
@@ -78,12 +113,19 @@ export function SavingsRateTrendChart({ data }) {
   if (!hasAny) return <Empty label="Add salary income to see savings rate" />;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 22, right: 16, left: -12, bottom: 0 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} interval="preserveStartEnd" />
         <YAxis tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${Math.round(v * 100)}%`} />
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${(v * 100).toFixed(1)}%`, "Savings rate"]} />
-        <Line type="monotone" dataKey="rate" stroke={SAGE} strokeWidth={2.5} dot={{ r: 3, fill: SAGE }} connectNulls />
+        <Line type="monotone" dataKey="rate" stroke={SAGE} strokeWidth={2.5} dot={{ r: 3, fill: SAGE }} connectNulls>
+          <LabelList
+            dataKey="rate"
+            position="top"
+            formatter={(v) => (v === null || v === undefined ? "" : `${Math.round(v * 100)}%`)}
+            style={{ ...labelStyle, fill: SAGE }}
+          />
+        </Line>
       </LineChart>
     </ResponsiveContainer>
   );
@@ -94,12 +136,19 @@ export function ExpenseTrendChart({ data }) {
   if (!hasAny) return <Empty label="Log an expense to see the trend" />;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 0 }}>
+      <BarChart data={data} margin={{ top: 22, right: 16, left: -12, bottom: 0 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} interval="preserveStartEnd" />
         <YAxis tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => `\u20b9${Math.round(v).toLocaleString("en-IN")}`} />
-        <Bar dataKey="total" fill={RUST} radius={[2, 2, 0, 0]} />
+        <Bar dataKey="total" fill={RUST} radius={[2, 2, 0, 0]}>
+          <LabelList
+            dataKey="total"
+            position="top"
+            formatter={(v) => (v > 0 ? `\u20b9${Math.round(v / 1000)}k` : "")}
+            style={labelStyle}
+          />
+        </Bar>
       </BarChart>
     </ResponsiveContainer>
   );
@@ -110,14 +159,18 @@ export function InvestedProfitBarChart({ data }) {
   if (!hasAny) return <Empty label="Add Invested Amount to compare" />;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 0 }}>
+      <BarChart data={data} margin={{ top: 22, right: 16, left: -12, bottom: 0 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
         <XAxis dataKey="name" tick={{ fontSize: 11, fill: INK_TEXT, fontFamily: "Inter" }} />
         <YAxis tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${v}L`} />
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => `\u20b9${Number(v).toFixed(2)}L`} />
         <Legend wrapperStyle={{ fontSize: 11, fontFamily: "Inter" }} />
-        <Bar dataKey="invested" name="Invested" fill={BRASS} radius={[2, 2, 0, 0]} />
-        <Bar dataKey="profit" name="Profit" fill={SAGE} radius={[2, 2, 0, 0]} />
+        <Bar dataKey="invested" name="Invested" fill={BRASS} radius={[2, 2, 0, 0]}>
+          <LabelList dataKey="invested" position="top" formatter={(v) => (v ? `\u20b9${Number(v).toFixed(1)}L` : "")} style={labelStyle} />
+        </Bar>
+        <Bar dataKey="profit" name="Profit" fill={SAGE} radius={[2, 2, 0, 0]}>
+          <LabelList dataKey="profit" position="top" formatter={(v) => (v ? `\u20b9${Number(v).toFixed(1)}L` : "")} style={{ ...labelStyle, fill: SAGE }} />
+        </Bar>
       </BarChart>
     </ResponsiveContainer>
   );
@@ -128,12 +181,19 @@ export function InsuranceBarChart({ data }) {
   if (!hasAny) return <Empty label="Add sum assured to see coverage" />;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
+      <BarChart data={data} layout="vertical" margin={{ top: 8, right: 56, left: 8, bottom: 0 }}>
         <CartesianGrid stroke={GRID} strokeDasharray="2 4" horizontal={false} />
         <XAxis type="number" tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${(v / 100000).toFixed(0)}L`} />
         <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: INK_TEXT, fontFamily: "Inter" }} width={110} />
         <Tooltip contentStyle={tooltipStyle} formatter={(v) => `\u20b9${Number(v).toLocaleString("en-IN")}`} />
-        <Bar dataKey="value" fill={BRASS} radius={[0, 2, 2, 0]} />
+        <Bar dataKey="value" fill={BRASS} radius={[0, 2, 2, 0]}>
+          <LabelList
+            dataKey="value"
+            position="right"
+            formatter={(v) => (v > 0 ? `\u20b9${(v / 100000).toFixed(1)}L` : "")}
+            style={labelStyle}
+          />
+        </Bar>
       </BarChart>
     </ResponsiveContainer>
   );

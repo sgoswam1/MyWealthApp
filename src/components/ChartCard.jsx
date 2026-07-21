@@ -8,7 +8,7 @@ export default function ChartCard({ title, note, summary, children, className = 
         <h3 className="font-display font-medium text-[19px] text-ink tracking-tight">{title}</h3>
         {note && <span className="text-[10px] uppercase tracking-wide text-ink/40 font-body">{note}</span>}
       </div>
-      <div className="flex-1 min-h-[220px]">{children}</div>
+      <div className="flex-1 min-h-[260px]">{children}</div>
 
       {summary && (
         <div

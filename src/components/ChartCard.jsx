@@ -1,7 +1,7 @@
 export default function ChartCard({ title, note, summary, children, className = "" }) {
   return (
     <div
-      className={`relative group bg-surface rounded-md border border-surface-3 page-shadow p-5 flex flex-col
+      className={`relative z-0 hover:z-40 group bg-surface rounded-md border border-surface-3 page-shadow p-5 flex flex-col
                   cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:border-brass/40 ${className}`}
     >
       <div className="flex items-baseline justify-between mb-3">

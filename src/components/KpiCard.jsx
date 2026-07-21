@@ -8,7 +8,7 @@ export default function KpiCard({ label, value, tone = "ink", sub, summary }) {
 
   return (
     <div
-      className="relative group bg-surface rounded-md px-5 py-5 border border-surface-3 page-shadow
+      className="relative z-0 hover:z-40 group bg-surface rounded-md px-5 py-5 border border-surface-3 page-shadow
                  cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:border-brass/40"
     >
       <div className="text-[10.5px] uppercase tracking-[0.16em] font-body font-medium text-ink/50 mb-2">

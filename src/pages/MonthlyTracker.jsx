@@ -117,7 +117,7 @@ export default function MonthlyTracker({ state, update }) {
                       <button
                         onClick={() => removeMonth(r.id)}
                         aria-label={`Remove ${r.month}`}
-                        className="text-ink/30 hover:text-rust transition-colors px-1"
+                        className="text-ink/30 hover:text-rust transition-colors px-1 cursor-pointer"
                       >
                         &times;
                       </button>
@@ -133,7 +133,7 @@ export default function MonthlyTracker({ state, update }) {
       {editing && (
         <button
           onClick={addMonth}
-          className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors"
+          className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer"
         >
           + Add month
         </button>

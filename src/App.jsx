@@ -39,13 +39,13 @@ export default function App() {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => exportWorkbook(state)}
-                className="text-[11px] text-brass hover:text-brass-bright font-body font-semibold border border-brass/50 hover:border-brass rounded-sm px-3 py-1.5 transition-colors bg-surface"
+                className="text-[11px] text-brass hover:text-brass-bright font-body font-semibold border border-brass/50 hover:border-brass rounded-sm px-3 py-1.5 transition-colors bg-surface cursor-pointer"
               >
                 Export to Excel
               </button>
               <button
                 onClick={() => { if (confirm("Reset all data back to the original sample? This clears anything you've typed.")) resetAll(); }}
-                className="text-[11px] text-ink/40 hover:text-ink/70 font-body underline underline-offset-2 transition-colors"
+                className="text-[11px] text-ink/40 hover:text-ink/70 font-body underline underline-offset-2 transition-colors cursor-pointer"
               >
                 Reset to sample data
               </button>
@@ -57,7 +57,7 @@ export default function App() {
               <button
                 key={t.key}
                 onClick={() => setTab(t.key)}
-                className={`px-4 py-3 text-sm font-body whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 rounded-t-sm
+                className={`px-4 py-3 text-sm font-body whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 rounded-t-sm cursor-pointer
                   ${tab === t.key
                     ? "border-brass text-ink bg-paper-2/50 font-medium"
                     : "border-transparent text-ink/45 hover:text-ink/75"}`}

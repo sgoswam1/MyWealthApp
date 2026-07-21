@@ -1,4 +1,4 @@
-export default function KpiCard({ label, value, tone = "ink", sub }) {
+export default function KpiCard({ label, value, tone = "ink", sub, summary }) {
   const toneClass = {
     ink: "text-ink",
     sage: "text-sage",
@@ -7,7 +7,10 @@ export default function KpiCard({ label, value, tone = "ink", sub }) {
   }[tone];
 
   return (
-    <div className="bg-surface rounded-md px-5 py-5 border border-surface-3 page-shadow">
+    <div
+      className="relative group bg-surface rounded-md px-5 py-5 border border-surface-3 page-shadow
+                 cursor-pointer transition-all duration-150 hover:-translate-y-0.5 hover:border-brass/40"
+    >
       <div className="text-[10.5px] uppercase tracking-[0.16em] font-body font-medium text-ink/50 mb-2">
         {label}
       </div>
@@ -15,6 +18,18 @@ export default function KpiCard({ label, value, tone = "ink", sub }) {
         {value}
       </div>
       {sub && <div className="text-xs font-mono-tab text-ink/40 mt-2">{sub}</div>}
+
+      {summary && (
+        <div
+          className="pointer-events-none absolute left-0 right-0 top-full mt-2 z-30
+                     opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
+                     transition-all duration-150"
+        >
+          <div className="bg-surface-2 border border-surface-3 rounded-sm px-3.5 py-2.5 text-[12.5px] text-ink/75 font-body leading-relaxed shadow-xl">
+            {summary}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -60,6 +60,12 @@ export default function Dashboard({ state }) {
 
   const insuranceData = insurance.map((p) => ({ name: p.type, value: n(p.sumAssured) }));
 
+  const topAlloc = allocation.length ? [...allocation].sort((a, b) => b.value - a.value)[0] : null;
+  const allocTotal = allocation.reduce((s, d) => s + d.value, 0);
+  const expenseSplitTotal = expenseSplit.reduce((s, d) => s + d.value, 0);
+  const hasSavingsHistory = savingsRateTrend.some((d) => d.rate !== null);
+  const insuranceTotal = insuranceData.reduce((s, d) => s + d.value, 0);
+
   return (
     <div>
       <PageHeader
@@ -69,47 +75,112 @@ export default function Dashboard({ state }) {
       />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
-        <KpiCard label="Net Worth" value={fmtL(latest.net)} tone="brass" />
-        <KpiCard label="Total Assets" value={fmtL(latest.assets)} />
-        <KpiCard label="Loan Outstanding" value={fmtL(latest.loanOutstanding)} tone="rust" />
+        <KpiCard
+          label="Net Worth"
+          value={fmtL(latest.net)}
+          tone="brass"
+          summary={`Total assets (${fmtL(latest.assets)}) minus loan outstanding (${fmtL(n(latest.loanOutstanding))}), as of ${latest.month}.`}
+        />
+        <KpiCard
+          label="Total Assets"
+          value={fmtL(latest.assets)}
+          summary="Everything you own added up: property, Mutual Funds, Stocks, PPF, EPF, Bank FD, Emergency Fund, and Backup Salary."
+        />
+        <KpiCard
+          label="Loan Outstanding"
+          value={fmtL(latest.loanOutstanding)}
+          tone="rust"
+          summary={`Remaining balance still owed as of ${latest.month}.`}
+        />
         <KpiCard
           label="MoM Change"
           value={momChange === null ? "\u2014" : fmtL(momChange)}
           tone={momChange >= 0 ? "sage" : "rust"}
+          summary={
+            prev
+              ? `Net worth moved from ${fmtL(prev.net)} to ${fmtL(latest.net)} versus ${prev.month}.`
+              : "Add another month in Monthly Tracker to see how net worth is moving."
+          }
         />
         <KpiCard
           label="Savings Rate"
           value={fmtPct(latestSavingsRate)}
           sub={latestSavingsRate === null ? "add salary income" : undefined}
+          summary={
+            latestSavingsRate === null
+              ? "Add Salary Income (and Other Inflow, if any) in Monthly Tracker to see this."
+              : `You saved ${fmtPct(latestSavingsRate)} of ${fmtL(n(latest.salaryIncome) + n(latest.otherInflow))} of inflow after ${fmtRs(latestExpenseTotalRs)} of expenses this month.`
+          }
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-        <ChartCard title="Net worth trend" note="Rs Lakhs" className="lg:col-span-2">
+        <ChartCard
+          title="Net worth trend"
+          note="Rs Lakhs"
+          className="lg:col-span-2"
+          summary={`Every month you've logged, from ${rows[0].month} to ${latest.month} \u2014 ${rows.length} data point${rows.length === 1 ? "" : "s"} in total.`}
+        >
           <NetWorthTrendChart data={netWorthTrend} />
         </ChartCard>
-        <ChartCard title="Current allocation" note={latest.month}>
+        <ChartCard
+          title="Current allocation"
+          note={latest.month}
+          summary={
+            topAlloc
+              ? `${topAlloc.name} is your largest holding at ${fmtL(topAlloc.value)}, about ${fmtPct(topAlloc.value / allocTotal, 0)} of tracked assets.`
+              : "Add asset values in Monthly Tracker to see this breakdown."
+          }
+        >
           <AllocationPieChart data={allocation} />
         </ChartCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-        <ChartCard title="Latest month expenses" note={latest.month}>
+        <ChartCard
+          title="Latest month expenses"
+          note={latest.month}
+          summary={
+            expenseSplit.length
+              ? `Total logged spend for ${latest.month}: ${fmtRs(expenseSplitTotal)}.`
+              : "Log Rent, EMI, or Groceries in Expenses to see this."
+          }
+        >
           <ExpensePieChart data={expenseSplit} />
         </ChartCard>
-        <ChartCard title="Savings rate trend" note="% of inflow saved">
+        <ChartCard
+          title="Savings rate trend"
+          note="% of inflow saved"
+          summary={
+            hasSavingsHistory
+              ? "Tracks the share of income saved each month, wherever Salary Income is logged."
+              : "Add Salary Income for any month in Monthly Tracker to start this trend."
+          }
+        >
           <SavingsRateTrendChart data={savingsRateTrend} />
         </ChartCard>
-        <ChartCard title="Monthly expenses trend" note="Rs">
+        <ChartCard
+          title="Monthly expenses trend"
+          note="Rs"
+          summary="Total monthly spend, including Rent, EMI, Groceries, and amortised annual costs (Car Maintenance, Insurance, Education)."
+        >
           <ExpenseTrendChart data={expenseTrend} />
         </ChartCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <ChartCard title="MF & Stocks: invested vs profit" note={latest.month}>
+        <ChartCard
+          title="MF & Stocks: invested vs profit"
+          note={latest.month}
+          summary={`Mutual Funds: ${fmtL(n(latest.mfInvested))} invested, ${fmtL(mfProfit(latest) ?? 0)} profit. Stocks: ${fmtL(n(latest.stocksInvested))} invested, ${fmtL(stocksProfit(latest) ?? 0)} profit.`}
+        >
           <InvestedProfitBarChart data={investedProfit} />
         </ChartCard>
-        <ChartCard title="Insurance coverage" note="Sum assured">
+        <ChartCard
+          title="Insurance coverage"
+          note="Sum assured"
+          summary={`Total sum assured across ${insurance.length} polic${insurance.length === 1 ? "y" : "ies"}: ${fmtRs(insuranceTotal)}.`}
+        >
           <InsuranceBarChart data={insuranceData} />
         </ChartCard>
       </div>

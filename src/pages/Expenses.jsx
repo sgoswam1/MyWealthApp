@@ -64,7 +64,7 @@ export default function Expenses({ state, update }) {
                   <td className="px-3 py-1 text-right font-mono-tab text-ink/70">{fmtRs(n(item.annualAmount) / 12)}</td>
                   <td className="px-2 py-1"><TextCell value={item.notes} onChange={(v) => setFixed(item.id, "notes", v)} disabled={!editing} /></td>
                   <td className="px-2 py-1">
-                    {editing && <button onClick={() => removeFixed(item.id)} className="text-ink/30 hover:text-rust transition-colors px-1">&times;</button>}
+                    {editing && <button onClick={() => removeFixed(item.id)} className="text-ink/30 hover:text-rust transition-colors px-1 cursor-pointer">&times;</button>}
                   </td>
                 </tr>
               ))}
@@ -78,7 +78,7 @@ export default function Expenses({ state, update }) {
           </table>
         </div>
         {editing && (
-          <button onClick={addFixed} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors">
+          <button onClick={addFixed} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer">
             + Add fixed item
           </button>
         )}
@@ -109,7 +109,7 @@ export default function Expenses({ state, update }) {
                   <td className="px-3 py-1 text-right font-mono-tab text-ink/60">{fmtRs(amortized)}</td>
                   <td className="px-3 py-1 text-right font-mono-tab font-semibold text-[color:var(--color-brass)]">{fmtRs(monthlyExpenseTotal(e, draft.fixed))}</td>
                   <td className="px-2 py-1">
-                    {editing && <button onClick={() => removeMonth(e.id)} className="text-ink/30 hover:text-rust transition-colors px-1">&times;</button>}
+                    {editing && <button onClick={() => removeMonth(e.id)} className="text-ink/30 hover:text-rust transition-colors px-1 cursor-pointer">&times;</button>}
                   </td>
                 </tr>
               ))}
@@ -117,7 +117,7 @@ export default function Expenses({ state, update }) {
           </table>
         </div>
         {editing && (
-          <button onClick={addMonth} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors">
+          <button onClick={addMonth} className="mt-3 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer">
             + Add month
           </button>
         )}

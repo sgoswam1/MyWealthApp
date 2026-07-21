@@ -60,7 +60,7 @@ export default function Insurance({ state, update }) {
                 <td className="px-2 py-1"><TextCell value={p.nextDue} onChange={(v) => setField(p.id, "nextDue", v)} width="w-24" disabled={!editing} /></td>
                 <td className="px-2 py-1"><TextCell value={p.notes} onChange={(v) => setField(p.id, "notes", v)} width="w-56" disabled={!editing} /></td>
                 <td className="px-2 py-1">
-                  {editing && <button onClick={() => removePolicy(p.id)} className="text-ink/30 hover:text-rust transition-colors px-1">&times;</button>}
+                  {editing && <button onClick={() => removePolicy(p.id)} className="text-ink/30 hover:text-rust transition-colors px-1 cursor-pointer">&times;</button>}
                 </td>
               </tr>
             ))}
@@ -74,7 +74,7 @@ export default function Insurance({ state, update }) {
         </table>
       </div>
       {editing && (
-        <button onClick={addPolicy} className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors">
+        <button onClick={addPolicy} className="mt-4 font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer">
           + Add policy
         </button>
       )}

@@ -3,16 +3,16 @@ import {
   PieChart, Pie, Cell, BarChart, Bar, Legend, LabelList,
 } from "recharts";
 
-const INK_TEXT = "#ede4d3";
-const BRASS = "#cc9c44";
-const SAGE = "#83a888";
-const RUST = "#cd8877";
-const GRID = "#3d3423";
+const INK_TEXT = "#ecedf1";
+const BRASS = "#4c8df6";
+const SAGE = "#34c47c";
+const RUST = "#f0555f";
+const GRID = "#2b2b32";
 
-export const PIE_COLORS = ["#cc9c44", "#83a888", "#cd8877", "#8fa3c9", "#b09bd0", "#d9a766", "#6fb0af", "#c2924f", "#93ac7c"];
+export const PIE_COLORS = ["#4c8df6", "#9b72cb", "#f2668f", "#34c47c", "#f0a955", "#5fc9d6", "#e07bf0", "#f0555f", "#8fa8f0"];
 
 const tooltipStyle = {
-  background: "#221d16",
+  background: "#1a1a1f",
   border: `1px solid ${GRID}`,
   borderRadius: 2,
   fontFamily: "IBM Plex Mono, monospace",

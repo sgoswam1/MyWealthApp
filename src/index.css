@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  /* Page-level surfaces - warm, modest charcoal (not stark black/navy) */
-  --color-paper: #1a1712;
-  --color-paper-2: #241f17;
-  --color-paper-3: #362e21;
+  /* Page-level surfaces - cool neutral dark (not warm brown) */
+  --color-paper: #131316;
+  --color-paper-2: #1c1c21;
+  --color-paper-3: #2b2b32;
 
   /* Card / table surfaces - lifted slightly above the page */
-  --color-surface: #221d16;
-  --color-surface-2: #2c2519;
-  --color-surface-3: #3d3423;
+  --color-surface: #1a1a1f;
+  --color-surface-2: #232329;
+  --color-surface-3: #33333b;
 
-  /* Text - warm ivory, not stark white */
-  --color-ink: #ede4d3;
+  /* Text - cool off-white */
+  --color-ink: #ecedf1;
 
-  /* Accents */
-  --color-brass: #cc9c44;
-  --color-brass-bright: #e3b862;
-  --color-sage: #83a888;
-  --color-rust: #cd8877;
+  /* Accents - Gemini-style blue -> purple -> pink, reused as "brass" tokens
+     so existing component classes (bg-brass, text-brass, etc.) pick up the
+     new accent automatically. */
+  --color-brass: #4c8df6;
+  --color-brass-bright: #6ea2ff;
+  --color-sage: #34c47c;
+  --color-rust: #f0555f;
 
-  --font-display: "Fraunces", serif;
+  --color-grad-1: #4c8df6;
+  --color-grad-2: #9b72cb;
+  --color-grad-3: #f2668f;
+
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
@@ -34,12 +40,11 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  letter-spacing: 0.005em;
 }
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .font-mono-tab {
@@ -47,29 +52,42 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Short gradient accent bar, used under page titles */
 .stitch-rule {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--color-brass) 0px,
-    var(--color-brass) 5px,
-    transparent 5px,
-    transparent 11px
-  );
-  height: 1px;
-  opacity: 0.4;
+  height: 3px;
+  width: 3.25rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(90deg, var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+  opacity: 0.9;
 }
 
-/* Card elevation - a soft lift off the page, with a faint top highlight */
+.gradient-text {
+  background-image: linear-gradient(90deg, var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(90deg, var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+}
+
+.gradient-ring:hover {
+  box-shadow:
+    0 0 0 1px rgba(76, 141, 246, 0.35),
+    0 20px 44px -18px rgba(155, 114, 203, 0.45);
+}
+
 .page-shadow {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.045) inset,
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 16px 32px -18px rgba(0, 0, 0, 0.65);
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 30px -16px rgba(0, 0, 0, 0.6);
 }
 
 ::selection {
   background: var(--color-brass-bright);
-  color: #1a1712;
+  color: #131316;
 }
 
 :focus-visible {

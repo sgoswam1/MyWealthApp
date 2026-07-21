@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Sparkles, LayoutDashboard, Lightbulb, Table2, Receipt, ShieldCheck, Download, RotateCcw, Loader2 } from "lucide-react";
 import { useLedgerStore } from "./lib/storage";
 import { exportWorkbook } from "./lib/exportExcel";
 import { seedMonthly, seedExpenseFixed, seedExpenseMonthly, seedInsurance } from "./data/seed";
+import SyncSetup from "./components/SyncSetup";
+import SyncMenu from "./components/SyncMenu";
 import Dashboard from "./pages/Dashboard";
 import Insights from "./pages/Insights";
 import MonthlyTracker from "./pages/MonthlyTracker";
@@ -16,56 +19,105 @@ const DEFAULTS = {
 };
 
 const TABS = [
-  { key: "dashboard", label: "Dashboard", roman: "I" },
-  { key: "insights", label: "Insights", roman: "II" },
-  { key: "tracker", label: "Monthly Tracker", roman: "III" },
-  { key: "expenses", label: "Expenses", roman: "IV" },
-  { key: "insurance", label: "Insurance", roman: "V" },
+  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { key: "insights", label: "Insights", icon: Lightbulb },
+  { key: "tracker", label: "Monthly Tracker", icon: Table2 },
+  { key: "expenses", label: "Expenses", icon: Receipt },
+  { key: "insurance", label: "Insurance", icon: ShieldCheck },
 ];
 
 export default function App() {
-  const { state, update, resetAll } = useLedgerStore(DEFAULTS);
+  const {
+    state, update, resetAll,
+    cloud, phase, accessCode, syncStatus, syncError,
+    createCode, tryExistingCode, createWithCode, changeCode,
+  } = useLedgerStore(DEFAULTS);
   const [tab, setTab] = useState("dashboard");
+
+  if (phase === "checking") {
+    return (
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <div className="flex items-center gap-2.5 text-ink/50 font-body text-sm">
+          <Loader2 size={16} className="animate-spin" />
+          Loading your ledger&hellip;
+        </div>
+      </div>
+    );
+  }
+
+  if (cloud && phase === "setup") {
+    return <SyncSetup createCode={createCode} tryExistingCode={tryExistingCode} createWithCode={createWithCode} />;
+  }
+
+  if (cloud && phase === "loading") {
+    return (
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <div className="flex items-center gap-2.5 text-ink/50 font-body text-sm">
+          <Loader2 size={16} className="animate-spin" />
+          Loading your ledger&hellip;
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-paper">
       <header className="border-b border-paper-3 bg-paper sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 pt-7 pb-0">
-          <div className="flex items-baseline justify-between">
-            <div>
-              <div className="text-[10px] uppercase tracking-[0.32em] text-brass font-body font-medium">Personal Ledger</div>
-              <div className="font-display italic font-medium text-[26px] text-ink -mt-0.5 tracking-tight">Wealth &amp; Household Account</div>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-0">
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full gradient-bg flex items-center justify-center shrink-0">
+                <Sparkles size={16} className="text-white" strokeWidth={2.25} />
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.28em] text-ink/45 font-body font-medium">Personal Ledger</div>
+                <div className="font-display font-bold text-[19px] gradient-text -mt-0.5">Wealth &amp; Household Account</div>
+              </div>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              {cloud && (
+                <SyncMenu accessCode={accessCode} syncStatus={syncStatus} syncError={syncError} changeCode={changeCode} />
+              )}
               <button
                 onClick={() => exportWorkbook(state)}
-                className="text-[11px] text-brass hover:text-brass-bright font-body font-semibold border border-brass/50 hover:border-brass rounded-sm px-3 py-1.5 transition-colors bg-surface cursor-pointer"
+                className="flex items-center gap-1.5 text-[12.5px] text-ink font-body font-semibold
+                           bg-surface hover:bg-surface-2 border border-surface-3 rounded-full px-4 py-2 transition-colors cursor-pointer"
               >
-                Export to Excel
+                <Download size={13} />
+                Export
               </button>
               <button
                 onClick={() => { if (confirm("Reset all data back to the original sample? This clears anything you've typed.")) resetAll(); }}
-                className="text-[11px] text-ink/40 hover:text-ink/70 font-body underline underline-offset-2 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 text-[12.5px] text-ink/45 hover:text-ink/75 font-body font-medium
+                           px-3 py-2 rounded-full transition-colors cursor-pointer"
               >
-                Reset to sample data
+                <RotateCcw size={12} />
+                Reset
               </button>
             </div>
           </div>
 
-          <nav className="flex gap-1 mt-6 -mb-px overflow-x-auto">
-            {TABS.map((t) => (
-              <button
-                key={t.key}
-                onClick={() => setTab(t.key)}
-                className={`px-4 py-3 text-sm font-body whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 rounded-t-sm cursor-pointer
-                  ${tab === t.key
-                    ? "border-brass text-ink bg-paper-2/50 font-medium"
-                    : "border-transparent text-ink/45 hover:text-ink/75"}`}
-              >
-                <span className="font-mono-tab text-[10px] text-brass/70">{t.roman}</span>
-                {t.label}
-              </button>
-            ))}
+          <nav className="flex gap-1 mt-5 pb-3 overflow-x-auto">
+            <div className="flex gap-1 bg-surface border border-surface-3 rounded-full p-1">
+              {TABS.map((t) => {
+                const Icon = t.icon;
+                const active = tab === t.key;
+                return (
+                  <button
+                    key={t.key}
+                    onClick={() => setTab(t.key)}
+                    className={`px-4 py-2 text-[13px] font-body font-semibold whitespace-nowrap rounded-full
+                                transition-all duration-150 flex items-center gap-1.5 cursor-pointer
+                      ${active
+                        ? "gradient-bg text-white shadow-[0_4px_14px_-4px_rgba(155,114,203,0.6)]"
+                        : "text-ink/55 hover:text-ink hover:bg-surface-2"}`}
+                  >
+                    <Icon size={14} strokeWidth={2.25} />
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </div>
       </header>
@@ -78,10 +130,12 @@ export default function App() {
         {tab === "insurance" && <Insurance state={state} update={update} />}
       </main>
 
-      <footer className="max-w-7xl mx-auto px-4 md:px-8 pb-10 pt-4">
-        <div className="stitch-rule w-full mb-3" />
+      <footer className="max-w-7xl mx-auto px-4 md:px-8 pb-10 pt-2">
+        <div className="stitch-rule mb-4" />
         <p className="text-[11px] text-ink/35 font-body">
-          Everything here is stored only in this browser (localStorage) &mdash; nothing is sent anywhere. Clearing browser data will clear the ledger.
+          {cloud
+            ? "Synced to your access code via Supabase. Anyone with that code can see this ledger \u2014 keep it private."
+            : "Everything here is stored only in this browser (localStorage) \u2014 nothing is sent anywhere. Add Supabase sync (see README) to share this ledger across devices."}
         </p>
       </footer>
     </div>

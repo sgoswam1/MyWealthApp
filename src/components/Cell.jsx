@@ -7,7 +7,7 @@ export function NumCell({ value, onChange, placeholder = "\u2014", width = "w-20
       placeholder={placeholder}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
-      className={`${width} font-mono-tab text-[13px] text-right px-1 py-1 rounded-sm
+      className={`${width} font-mono-tab text-[13px] text-right px-2 py-1.5 rounded-lg
                   border border-transparent transition-colors
                   text-ink placeholder:text-ink/30
                   ${disabled
@@ -25,7 +25,7 @@ export function TextCell({ value, onChange, placeholder = "\u2014", width = "w-f
       placeholder={placeholder}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
-      className={`${width} font-body text-[13px] px-1 py-1 rounded-sm
+      className={`${width} font-body text-[13px] px-2 py-1.5 rounded-lg
                   border border-transparent transition-colors
                   text-ink placeholder:text-ink/30
                   ${disabled

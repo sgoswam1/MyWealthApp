@@ -4,7 +4,8 @@ export default function EditBar({ editing, onEdit, onSave, onReset }) {
       {!editing ? (
         <button
           onClick={onEdit}
-          className="font-body text-sm bg-brass hover:bg-brass-bright text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer"
+          className="font-body text-sm gradient-bg text-white px-5 py-2.5 rounded-full font-semibold
+                     shadow-[0_4px_14px_-4px_rgba(155,114,203,0.6)] hover:brightness-110 transition-all cursor-pointer"
         >
           Edit
         </button>
@@ -12,13 +13,13 @@ export default function EditBar({ editing, onEdit, onSave, onReset }) {
         <>
           <button
             onClick={onSave}
-            className="font-body text-sm bg-sage hover:brightness-110 text-[#1a1712] px-4 py-2 rounded-sm font-semibold transition-colors cursor-pointer"
+            className="font-body text-sm bg-sage hover:brightness-110 text-[#0e1a13] px-5 py-2.5 rounded-full font-semibold transition-all cursor-pointer"
           >
             Save changes
           </button>
           <button
             onClick={onReset}
-            className="font-body text-sm bg-transparent border border-ink/25 hover:border-ink/45 text-ink/70 hover:text-ink px-4 py-2 rounded-sm font-medium transition-colors cursor-pointer"
+            className="font-body text-sm bg-transparent border border-ink/20 hover:border-ink/40 text-ink/70 hover:text-ink px-5 py-2.5 rounded-full font-medium transition-colors cursor-pointer"
           >
             Reset to last saved
           </button>

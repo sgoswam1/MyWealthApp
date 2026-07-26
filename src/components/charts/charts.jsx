@@ -1,6 +1,6 @@
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  PieChart, Pie, Cell, BarChart, Bar, Legend, LabelList,
+  PieChart, Pie, Cell, BarChart, Bar, Legend, LabelList, AreaChart, Area,
 } from "recharts";
 
 const INK_TEXT = "#ecedf1";
@@ -195,6 +195,38 @@ export function InsuranceBarChart({ data }) {
           />
         </Bar>
       </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+export function ProjectionAreaChart({ data, series }) {
+  const hasAny = data.length > 1;
+  if (!hasAny) return <Empty label="Set a horizon above to see the projection" />;
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <AreaChart data={data} margin={{ top: 10, right: 16, left: -4, bottom: 0 }}>
+        <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
+        <XAxis dataKey="year" tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `Yr ${v}`} />
+        <YAxis tick={{ fontSize: 10, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${v}L`} />
+        <Tooltip
+          contentStyle={tooltipStyle}
+          formatter={(v, name) => [`\u20b9${Number(v).toFixed(1)}L`, name]}
+          labelFormatter={(v) => `Year ${v}`}
+        />
+        <Legend wrapperStyle={{ fontSize: 11, fontFamily: "Inter" }} />
+        {series.map((s, i) => (
+          <Area
+            key={s.key}
+            type="monotone"
+            dataKey={s.key}
+            name={s.label}
+            stackId="1"
+            stroke={PIE_COLORS[i % PIE_COLORS.length]}
+            fill={PIE_COLORS[i % PIE_COLORS.length]}
+            fillOpacity={0.55}
+          />
+        ))}
+      </AreaChart>
     </ResponsiveContainer>
   );
 }

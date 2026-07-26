@@ -106,11 +106,11 @@ export function exportWorkbook(state) {
   // Insurance sheet
   const insRows = state.insurance.map((p) => ({
     "Policy Type": p.type, Provider: p.provider || "",
-    "Sum Assured (Rs)": p.sumAssured ?? "", "Premium (Rs/yr)": p.premium ?? "",
+    "Sum Assured (Rs)": p.sumAssured ?? "", "Current Value (Rs)": p.currentValue ?? "", "Premium (Rs/yr)": p.premium ?? "",
     Frequency: p.frequency || "", "Next Due": p.nextDue || "", Notes: p.notes || "",
   }));
   const wsIns = XLSX.utils.json_to_sheet(insRows);
-  wsIns["!cols"] = [{ wch: 20 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 12 }, { wch: 14 }, { wch: 34 }];
+  wsIns["!cols"] = [{ wch: 20 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 12 }, { wch: 14 }, { wch: 34 }];
   XLSX.utils.book_append_sheet(wb, wsIns, "Insurance");
 
   const today = new Date().toISOString().slice(0, 10);

@@ -17,7 +17,7 @@ export default function Insurance({ state, update }) {
     const nextId = Math.max(0, ...draft.map((r) => r.id)) + 1;
     setDraft((rows) => [
       ...rows,
-      { id: nextId, type: "New Policy", provider: "", sumAssured: null, premium: null, frequency: "Annual", nextDue: "", notes: "" },
+      { id: nextId, type: "New Policy", provider: "", sumAssured: null, premium: null, currentValue: null, frequency: "Annual", nextDue: "", notes: "" },
     ]);
   };
 
@@ -42,6 +42,7 @@ export default function Insurance({ state, update }) {
               <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Policy Type</th>
               <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Provider</th>
               <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Sum Assured (Rs)</th>
+              <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Current Value (Rs)</th>
               <th className="text-right font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Premium (Rs/yr)</th>
               <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Frequency</th>
               <th className="text-left font-body font-semibold text-ink/70 px-3 py-2 text-[11px] uppercase tracking-wide">Next Due</th>
@@ -55,6 +56,7 @@ export default function Insurance({ state, update }) {
                 <td className="px-2 py-1"><TextCell value={p.type} onChange={(v) => setField(p.id, "type", v)} width="w-40" disabled={!editing} /></td>
                 <td className="px-2 py-1"><TextCell value={p.provider} onChange={(v) => setField(p.id, "provider", v)} width="w-32" disabled={!editing} /></td>
                 <td className="px-2 py-1"><NumCell value={p.sumAssured} onChange={(v) => setField(p.id, "sumAssured", v)} width="w-28" disabled={!editing} /></td>
+                <td className="px-2 py-1"><NumCell value={p.currentValue} onChange={(v) => setField(p.id, "currentValue", v)} width="w-28" disabled={!editing} /></td>
                 <td className="px-2 py-1"><NumCell value={p.premium} onChange={(v) => setField(p.id, "premium", v)} width="w-24" disabled={!editing} /></td>
                 <td className="px-2 py-1"><TextCell value={p.frequency} onChange={(v) => setField(p.id, "frequency", v)} width="w-20" disabled={!editing} /></td>
                 <td className="px-2 py-1"><TextCell value={p.nextDue} onChange={(v) => setField(p.id, "nextDue", v)} width="w-24" disabled={!editing} /></td>
@@ -66,7 +68,7 @@ export default function Insurance({ state, update }) {
             ))}
             <tr className="border-t border-surface-3 font-semibold">
               <td className="px-3 py-2">Total premium / yr</td>
-              <td colSpan={2}></td>
+              <td colSpan={3}></td>
               <td className="px-3 py-2 text-right font-mono-tab text-[color:var(--color-brass)]">{fmtRs(totalPremium)}</td>
               <td colSpan={4}></td>
             </tr>

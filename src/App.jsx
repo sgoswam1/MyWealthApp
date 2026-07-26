@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Sparkles, LayoutDashboard, Lightbulb, Table2, Receipt, ShieldCheck, Download, RotateCcw, Loader2 } from "lucide-react";
+import { Sparkles, LayoutDashboard, Lightbulb, Table2, Receipt, ShieldCheck, TrendingUp, Download, RotateCcw, Loader2 } from "lucide-react";
 import { useLedgerStore } from "./lib/storage";
 import { exportWorkbook } from "./lib/exportExcel";
 import { seedMonthly, seedExpenseFixed, seedExpenseMonthly, seedInsurance } from "./data/seed";
+import { DEFAULT_PROJECTION_SETTINGS } from "./lib/projections";
 import SyncSetup from "./components/SyncSetup";
 import SyncMenu from "./components/SyncMenu";
 import Dashboard from "./pages/Dashboard";
@@ -10,12 +11,14 @@ import Insights from "./pages/Insights";
 import MonthlyTracker from "./pages/MonthlyTracker";
 import Expenses from "./pages/Expenses";
 import Insurance from "./pages/Insurance";
+import Projections from "./pages/Projections";
 
 const DEFAULTS = {
   monthly: seedMonthly,
   expenseFixed: seedExpenseFixed,
   expenseMonthly: seedExpenseMonthly,
   insurance: seedInsurance,
+  projections: DEFAULT_PROJECTION_SETTINGS,
 };
 
 const TABS = [
@@ -24,6 +27,7 @@ const TABS = [
   { key: "tracker", label: "Monthly Tracker", icon: Table2 },
   { key: "expenses", label: "Expenses", icon: Receipt },
   { key: "insurance", label: "Insurance", icon: ShieldCheck },
+  { key: "projections", label: "Projections", icon: TrendingUp },
 ];
 
 export default function App() {
@@ -128,6 +132,7 @@ export default function App() {
         {tab === "tracker" && <MonthlyTracker state={state} update={update} />}
         {tab === "expenses" && <Expenses state={state} update={update} />}
         {tab === "insurance" && <Insurance state={state} update={update} />}
+        {tab === "projections" && <Projections state={state} update={update} />}
       </main>
 
       <footer className="max-w-7xl mx-auto px-4 md:px-8 pb-10 pt-2">

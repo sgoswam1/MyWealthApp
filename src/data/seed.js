@@ -37,7 +37,7 @@ export const seedExpenseMonthly = [
 ];
 
 export const seedInsurance = [
-  { id: 1, type: "Term Insurance", provider: "", sumAssured: 15000000, premium: null, frequency: "Annual", nextDue: "", notes: "Update provider & premium split" },
-  { id: 2, type: "LIC (LICI)",     provider: "LIC of India", sumAssured: null, premium: null, frequency: "Annual", nextDue: "", notes: "Update sum assured & premium split" },
-  { id: 3, type: "Medical / Health", provider: "", sumAssured: 2000000, premium: null, frequency: "Annual", nextDue: "", notes: "Update provider & premium split" },
+  { id: 1, type: "Term Insurance", provider: "", sumAssured: 15000000, premium: null, currentValue: 0, frequency: "Annual", nextDue: "", notes: "Update provider & premium split" },
+  { id: 2, type: "LIC (LICI)",     provider: "LIC of India", sumAssured: null, premium: null, currentValue: null, frequency: "Annual", nextDue: "", notes: "Update sum assured, premium split & current/surrender value" },
+  { id: 3, type: "Medical / Health", provider: "", sumAssured: 2000000, premium: null, currentValue: 0, frequency: "Annual", nextDue: "", notes: "Update provider & premium split" },
 ];

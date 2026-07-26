@@ -30,7 +30,7 @@ export default function Insurance({ state, update }) {
       <PageHeader
         eyebrow="Update on renewal"
         title="Insurance"
-        description="Term, life, and health cover in one place. Update premium and sum assured whenever a policy renews or changes."
+        description="Term, life, and health cover in one place. Sum Assured is the payout on death/claim; Current Value is what an investment-linked policy (like LIC endowment or a ULIP) is actually worth today if you surrendered it — they're different numbers, and only Current Value feeds the Projections tab."
       />
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />

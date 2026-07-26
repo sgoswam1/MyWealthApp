@@ -103,7 +103,7 @@ export default function Insights({ state }) {
               ? `Total sum assured across policies: ${fmtRs(totalSumAssured)}. Log a monthly expense figure to see this as a multiple of annual expenses.`
               : `Total cover of ${fmtRs(totalSumAssured)} works out to about ${coverageMultiple.toFixed(1)}\u00d7 your current annual expenses.`
           }
-          footnote="A common (non-prescriptive) reference point some households use is 10\u201315\u00d7 annual expenses or income."
+          footnote={"A common (non-prescriptive) reference point some households use is 10–15× annual expenses or income."}
         />
 
         <InsightCard

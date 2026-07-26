@@ -27,21 +27,25 @@ export function yearlySeries({ principal, monthlyContribution, annualRatePct, ye
   return out;
 }
 
+// Built-in asset classes, auto-populated from Monthly Tracker / Insurance.
+// sourceField: the Monthly Tracker column this pulls its starting value from.
+// sourceField: null means the starting value is derived some other way (see Projections.jsx).
 export const ASSET_DEFS = [
-  { key: "mf", label: "Mutual Funds", defaultRate: 12 },
-  { key: "stocks", label: "Stocks", defaultRate: 12 },
-  { key: "ppf", label: "PPF", defaultRate: 7.1 },
-  { key: "epf", label: "EPF", defaultRate: 8.25 },
-  { key: "lic", label: "LIC / Insurance-linked", defaultRate: 5.5 },
+  { key: "mf", label: "Mutual Funds", defaultRate: 12, sourceField: "mf" },
+  { key: "stocks", label: "Stocks", defaultRate: 12, sourceField: "stocks" },
+  { key: "ppf", label: "PPF", defaultRate: 7.1, sourceField: "ppf" },
+  { key: "epf", label: "EPF", defaultRate: 8.25, sourceField: "epf" },
+  { key: "bankFd", label: "Bank FD", defaultRate: 7, sourceField: "bankFd" },
+  { key: "emergencyFund", label: "Emergency Fund", defaultRate: 6, sourceField: "emergencyFund" },
+  { key: "lic", label: "LIC / Insurance-linked", defaultRate: 5.5, sourceField: null },
 ];
 
 export const DEFAULT_PROJECTION_SETTINGS = {
   horizonYears: 10,
-  assumptions: {
-    mf: { ratePct: 12, monthlyContribution: 0 },
-    stocks: { ratePct: 12, monthlyContribution: 0 },
-    ppf: { ratePct: 7.1, monthlyContribution: 0 },
-    epf: { ratePct: 8.25, monthlyContribution: 0 },
-    lic: { ratePct: 5.5, monthlyContribution: 0 },
-  },
+  assumptions: Object.fromEntries(
+    ASSET_DEFS.map((d) => [d.key, { ratePct: d.defaultRate, monthlyContribution: 0 }])
+  ),
+  // User-added asset classes beyond the built-in ones (e.g. Gold, Real Estate, NPS).
+  // Each: { id, label, startingValueL (Rs Lakhs, entered manually), ratePct, monthlyContribution }
+  customAssets: [],
 };

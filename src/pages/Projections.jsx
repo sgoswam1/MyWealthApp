@@ -76,7 +76,7 @@ export default function Projections({ state, update }) {
       return row;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.projections, latest.month, licCurrentValue]);
+  }, [state.projections, latest.mf, latest.stocks, latest.ppf, latest.epf, licCurrentValue]);
 
   return (
     <div>

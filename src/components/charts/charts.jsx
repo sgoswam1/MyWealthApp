@@ -200,8 +200,12 @@ export function InsuranceBarChart({ data }) {
 }
 
 export function ProjectionAreaChart({ data, series }) {
-  const hasAny = data.length > 1;
-  if (!hasAny) return <Empty label="Set a horizon above to see the projection" />;
+  const hasEnoughYears = data.length > 1;
+  const hasNonZeroValues = data.some((row) => series.some((s) => Number(row[s.key]) > 0));
+  if (!hasEnoughYears) return <Empty label="Set a horizon above to see the projection" />;
+  if (!hasNonZeroValues) {
+    return <Empty label="All starting values and contributions are 0 \u2014 add a starting value or a monthly contribution below" />;
+  }
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data} margin={{ top: 10, right: 16, left: -4, bottom: 0 }}>
@@ -221,6 +225,7 @@ export function ProjectionAreaChart({ data, series }) {
             dataKey={s.key}
             name={s.label}
             stackId="1"
+            isAnimationActive={false}
             stroke={PIE_COLORS[i % PIE_COLORS.length]}
             fill={PIE_COLORS[i % PIE_COLORS.length]}
             fillOpacity={0.55}

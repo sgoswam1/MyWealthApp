@@ -235,3 +235,21 @@ export function ProjectionAreaChart({ data, series }) {
     </ResponsiveContainer>
   );
 }
+
+export function InvestedVsCurrentChart({ data }) {
+  const hasAny = data.some((d) => d.current > 0 || d.invested);
+  if (!hasAny) return <Empty label="Log values in Monthly Tracker to see this" />;
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart data={data} margin={{ top: 8, right: 10, left: -18, bottom: 0 }}>
+        <CartesianGrid stroke={GRID} strokeDasharray="2 4" vertical={false} />
+        <XAxis dataKey="month" tick={{ fontSize: 9, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} interval="preserveStartEnd" />
+        <YAxis tick={{ fontSize: 9, fill: INK_TEXT, fontFamily: "IBM Plex Mono" }} tickFormatter={(v) => `${v}L`} width={34} />
+        <Tooltip contentStyle={tooltipStyle} formatter={(v, name) => [`\u20b9${Number(v).toFixed(2)}L`, name]} />
+        <Legend wrapperStyle={{ fontSize: 10, fontFamily: "Inter" }} />
+        <Line type="monotone" dataKey="current" name="Current Value" stroke={BRASS} strokeWidth={2.5} dot={{ r: 2.5, fill: BRASS }} connectNulls />
+        <Line type="monotone" dataKey="invested" name="Invested" stroke={INK_TEXT} strokeOpacity={0.45} strokeWidth={1.5} strokeDasharray="4 3" dot={{ r: 2, fill: INK_TEXT, fillOpacity: 0.45 }} connectNulls />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}

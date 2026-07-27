@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import PageHeader from "../components/PageHeader";
 import KpiCard from "../components/KpiCard";
 import ChartCard from "../components/ChartCard";
+import AssetCard from "../components/AssetCard";
 import {
   NetWorthTrendChart, AllocationPieChart, ExpensePieChart,
-  SavingsRateTrendChart, ExpenseTrendChart, InvestedProfitBarChart, InsuranceBarChart,
+  SavingsRateTrendChart, ExpenseTrendChart, InsuranceBarChart, InvestedVsCurrentChart,
 } from "../components/charts/charts";
 import {
   ASSET_FIELDS, totalAssets, netWorth, mfProfit, stocksProfit,
@@ -53,10 +54,13 @@ export default function Dashboard({ state }) {
     total: monthlyExpenseTotal(e, expenseFixed),
   }));
 
-  const investedProfit = [
-    { name: "Mutual Funds", invested: n(latest.mfInvested), profit: mfProfit(latest) ?? 0 },
-    { name: "Stocks", invested: n(latest.stocksInvested), profit: stocksProfit(latest) ?? 0 },
-  ];
+  const mfTrend = monthly.map((r) => ({ month: r.month, invested: r.mfInvested, current: n(r.mf) }));
+  const stocksTrend = monthly.map((r) => ({ month: r.month, invested: r.stocksInvested, current: n(r.stocks) }));
+
+  const mfProfitVal = mfProfit(latest);
+  const stocksProfitVal = stocksProfit(latest);
+  const mfReturnPct = latest.mfInvested ? mfProfitVal / latest.mfInvested : null;
+  const stocksReturnPct = latest.stocksInvested ? stocksProfitVal / latest.stocksInvested : null;
 
   const insuranceData = insurance.map((p) => ({ name: p.type, value: n(p.sumAssured) }));
 
@@ -168,14 +172,43 @@ export default function Dashboard({ state }) {
         </ChartCard>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <ChartCard
-          title="MF & Stocks: invested vs profit"
-          note={latest.month}
-          summary={`Mutual Funds: ${fmtL(n(latest.mfInvested))} invested, ${fmtL(mfProfit(latest) ?? 0)} profit. Stocks: ${fmtL(n(latest.stocksInvested))} invested, ${fmtL(stocksProfit(latest) ?? 0)} profit.`}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <AssetCard
+          title="Mutual Funds"
+          month={latest.month}
+          stats={[
+            { label: "Current", value: fmtL(n(latest.mf)) },
+            { label: "Invested", value: fmtL(n(latest.mfInvested)) },
+            { label: "Profit", value: fmtL(mfProfitVal), toneClass: mfProfitVal >= 0 ? "text-sage" : "text-rust" },
+            { label: "Return", value: fmtPct(mfReturnPct), toneClass: mfReturnPct >= 0 ? "text-sage" : "text-rust" },
+          ]}
+          summary={
+            latest.mfInvested
+              ? `${fmtL(n(latest.mf))} current on ${fmtL(n(latest.mfInvested))} invested \u2014 ${fmtPct(mfReturnPct)} return as of ${latest.month}.`
+              : "Add an MF Invested Amount in Monthly Tracker to see profit and return here."
+          }
         >
-          <InvestedProfitBarChart data={investedProfit} />
-        </ChartCard>
+          <InvestedVsCurrentChart data={mfTrend} />
+        </AssetCard>
+
+        <AssetCard
+          title="Stocks"
+          month={latest.month}
+          stats={[
+            { label: "Current", value: fmtL(n(latest.stocks)) },
+            { label: "Invested", value: fmtL(n(latest.stocksInvested)) },
+            { label: "Profit", value: fmtL(stocksProfitVal), toneClass: stocksProfitVal >= 0 ? "text-sage" : "text-rust" },
+            { label: "Return", value: fmtPct(stocksReturnPct), toneClass: stocksReturnPct >= 0 ? "text-sage" : "text-rust" },
+          ]}
+          summary={
+            latest.stocksInvested
+              ? `${fmtL(n(latest.stocks))} current on ${fmtL(n(latest.stocksInvested))} invested \u2014 ${fmtPct(stocksReturnPct)} return as of ${latest.month}.`
+              : "Add a Stocks Invested Amount in Monthly Tracker to see profit and return here."
+          }
+        >
+          <InvestedVsCurrentChart data={stocksTrend} />
+        </AssetCard>
+
         <ChartCard
           title="Insurance coverage"
           note="Sum assured"

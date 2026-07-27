@@ -5,7 +5,7 @@ import ChartCard from "../components/ChartCard";
 import KpiCard from "../components/KpiCard";
 import { NumCell, TextCell } from "../components/Cell";
 import { ProjectionAreaChart } from "../components/charts/charts";
-import { ASSET_DEFS, projectAsset, yearlySeries } from "../lib/projections";
+import { ASSET_DEFS, projectAsset, yearlySeries, normalizeProjectionSettings } from "../lib/projections";
 import { fmtL, n } from "../lib/calc";
 
 function AssetProjectionCard({
@@ -82,7 +82,7 @@ function AssetProjectionCard({
 export default function Projections({ state, update }) {
   const { monthly, insurance } = state;
   const latest = monthly[monthly.length - 1];
-  const settings = state.projections;
+  const settings = normalizeProjectionSettings(state.projections);
 
   const licPolicies = useMemo(
     () => insurance.filter((p) => (p.type || "").toLowerCase().includes("lic")),
@@ -96,33 +96,42 @@ export default function Projections({ state, update }) {
     startingValues[def.key] = def.sourceField ? n(latest[def.sourceField]) : licCurrentValue / 100000;
   });
 
-  const setHorizon = (years) => update("projections", (p) => ({ ...p, horizonYears: Math.max(1, Math.min(40, years)) }));
+  const setHorizon = (years) => update("projections", (p) => ({ ...normalizeProjectionSettings(p), horizonYears: Math.max(1, Math.min(40, years)) }));
 
   const setAssumption = (key, field, value) =>
-    update("projections", (p) => ({
-      ...p,
-      assumptions: { ...p.assumptions, [key]: { ...p.assumptions[key], [field]: value } },
-    }));
+    update("projections", (p) => {
+      const np = normalizeProjectionSettings(p);
+      return {
+        ...np,
+        assumptions: { ...np.assumptions, [key]: { ...np.assumptions[key], [field]: value } },
+      };
+    });
 
   const addCustomAsset = () => {
     const id = Date.now();
-    update("projections", (p) => ({
-      ...p,
-      customAssets: [
-        ...p.customAssets,
-        { id, label: "New asset class", startingValueL: 0, ratePct: 8, monthlyContribution: 0 },
-      ],
-    }));
+    update("projections", (p) => {
+      const np = normalizeProjectionSettings(p);
+      return {
+        ...np,
+        customAssets: [
+          ...np.customAssets,
+          { id, label: "New asset class", startingValueL: 0, ratePct: 8, monthlyContribution: 0 },
+        ],
+      };
+    });
   };
 
   const setCustomAsset = (id, field, value) =>
-    update("projections", (p) => ({
-      ...p,
-      customAssets: p.customAssets.map((c) => (c.id === id ? { ...c, [field]: value } : c)),
-    }));
+    update("projections", (p) => {
+      const np = normalizeProjectionSettings(p);
+      return { ...np, customAssets: np.customAssets.map((c) => (c.id === id ? { ...c, [field]: value } : c)) };
+    });
 
   const removeCustomAsset = (id) =>
-    update("projections", (p) => ({ ...p, customAssets: p.customAssets.filter((c) => c.id !== id) }));
+    update("projections", (p) => {
+      const np = normalizeProjectionSettings(p);
+      return { ...np, customAssets: np.customAssets.filter((c) => c.id !== id) };
+    });
 
   const builtInResults = ASSET_DEFS.map((def) => {
     const a = settings.assumptions[def.key];

@@ -49,3 +49,13 @@ export const DEFAULT_PROJECTION_SETTINGS = {
   // Each: { id, label, startingValueL (Rs Lakhs, entered manually), ratePct, monthlyContribution }
   customAssets: [],
 };
+
+// Defends against schema drift: if a person's saved data predates a newly
+// added built-in asset class (or the whole `projections` key), backfill
+// whatever's missing from the defaults rather than crashing on undefined.
+export function normalizeProjectionSettings(raw) {
+  const merged = { ...DEFAULT_PROJECTION_SETTINGS, ...(raw || {}) };
+  merged.assumptions = { ...DEFAULT_PROJECTION_SETTINGS.assumptions, ...(raw && raw.assumptions ? raw.assumptions : {}) };
+  merged.customAssets = raw && Array.isArray(raw.customAssets) ? raw.customAssets : [];
+  return merged;
+}

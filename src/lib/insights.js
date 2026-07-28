@@ -1,4 +1,5 @@
-import { totalAssets, netWorth, mfProfit, stocksProfit, monthlyExpenseTotal, n } from "./calc";
+import { totalAssets, netWorth, monthlyExpenseTotal, n } from "./calc";
+import { assetReturn } from "./xirr";
 
 export function computeInsights(state) {
   const { monthly, expenseFixed, expenseMonthly, insurance } = state;
@@ -33,9 +34,13 @@ export function computeInsights(state) {
   const loanRs = n(latest.loanOutstanding) * 100000;
   const monthsToPayoff = emi > 0 && loanRs > 0 ? Math.ceil(loanRs / emi) : null;
 
-  // --- MF vs Stocks return ---
-  const mfRet = latest.mfInvested ? mfProfit(latest) / latest.mfInvested : null;
-  const stRet = latest.stocksInvested ? stocksProfit(latest) / latest.stocksInvested : null;
+  // --- MF vs Stocks return (XIRR where there's enough history, else simple) ---
+  const mfReturn = assetReturn(monthly, "mfInvested", "mf");
+  const stReturn = assetReturn(monthly, "stocksInvested", "stocks");
+  const mfRet = mfReturn.value;
+  const stRet = stReturn.value;
+  const mfRetMethod = mfReturn.method;
+  const stRetMethod = stReturn.method;
 
   // --- Insurance coverage vs annual expenses ---
   const totalSumAssured = insurance.reduce((s, p) => s + n(p.sumAssured), 0);
@@ -54,7 +59,7 @@ export function computeInsights(state) {
     expenseTotalRs, efMonths,
     totalChange, pctChange, avgMonthlyChange,
     emi, loanRs, monthsToPayoff,
-    mfRet, stRet,
+    mfRet, stRet, mfRetMethod, stRetMethod,
     totalSumAssured, annualExpenses, coverageMultiple,
     hasIncome, savingsRatePct,
   };

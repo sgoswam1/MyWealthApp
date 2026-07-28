@@ -246,7 +246,7 @@ export default function Projections({ state, update }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <KpiCard label="Starting corpus" value={fmtL(totalStarting)} summary="Sum of current values across every asset class below (Mutual Funds, Stocks, PPF, EPF, Bank FD, Emergency Fund, LIC, and any custom classes you've added)." />
         <KpiCard label={`Projected in ${settings.horizonYears}y`} value={fmtL(totalFuture)} tone="brass" summary="Starting corpus plus future contributions, both grown at the rates you set below." />
         <KpiCard label="Future contributions" value={fmtL(totalContributed)} summary="Total of all monthly contributions entered across every asset card below, over the full horizon. Set one on any card to change this." />

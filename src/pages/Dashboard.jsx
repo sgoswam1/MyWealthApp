@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Sparkles } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import KpiCard from "../components/KpiCard";
 import ChartCard from "../components/ChartCard";
@@ -11,6 +12,7 @@ import {
   ASSET_FIELDS, totalAssets, netWorth, mfProfit, stocksProfit,
   monthlyExpenseTotal, savingsRate, fmtL, fmtRs, fmtPct, n,
 } from "../lib/calc";
+import { assetReturn } from "../lib/xirr";
 
 export default function Dashboard({ state }) {
   const { monthly, expenseFixed, expenseMonthly, insurance } = state;
@@ -59,10 +61,27 @@ export default function Dashboard({ state }) {
 
   const mfProfitVal = mfProfit(latest);
   const stocksProfitVal = stocksProfit(latest);
-  const mfReturnPct = latest.mfInvested ? mfProfitVal / latest.mfInvested : null;
-  const stocksReturnPct = latest.stocksInvested ? stocksProfitVal / latest.stocksInvested : null;
+  const mfReturnInfo = assetReturn(monthly, "mfInvested", "mf");
+  const stocksReturnInfo = assetReturn(monthly, "stocksInvested", "stocks");
+  const mfReturnPct = mfReturnInfo.value;
+  const stocksReturnPct = stocksReturnInfo.value;
 
   const insuranceData = insurance.map((p) => ({ name: p.type, value: n(p.sumAssured) }));
+
+  const portfolioCurrent = n(latest.mf) + n(latest.stocks);
+  const portfolioInvested = n(latest.mfInvested) + n(latest.stocksInvested);
+  const portfolioProfit = (mfProfitVal ?? 0) + (stocksProfitVal ?? 0);
+  const portfolioReturnPct = portfolioInvested > 0 ? portfolioProfit / portfolioInvested : null;
+  const portfolioSplit = [
+    { name: "Mutual Funds", value: n(latest.mf) },
+    { name: "Stocks", value: n(latest.stocks) },
+  ].filter((d) => d.value > 0);
+
+  const MILESTONE_STEP = 25; // Rs Lakhs
+  const milestone =
+    prev && Math.floor(prev.net / MILESTONE_STEP) < Math.floor(latest.net / MILESTONE_STEP)
+      ? Math.floor(latest.net / MILESTONE_STEP) * MILESTONE_STEP
+      : null;
 
   const topAlloc = allocation.length ? [...allocation].sort((a, b) => b.value - a.value)[0] : null;
   const allocTotal = allocation.reduce((s, d) => s + d.value, 0);
@@ -78,7 +97,16 @@ export default function Dashboard({ state }) {
         description="A running account of what you own, what you owe, and where it's going. Update Monthly Tracker each month and every figure here follows."
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
+      {milestone && (
+        <div className="flex items-center gap-3 mb-6 gradient-bg rounded-2xl px-5 py-3.5 shadow-[0_4px_20px_-6px_rgba(155,114,203,0.5)]">
+          <Sparkles size={16} className="text-white shrink-0" />
+          <span className="text-sm font-body font-semibold text-white">
+            {`Milestone reached \u2014 net worth crossed ${fmtL(milestone)} this month.`}
+          </span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 mb-10">
         <KpiCard
           label="Net Worth"
           value={fmtL(latest.net)}
@@ -172,6 +200,22 @@ export default function Dashboard({ state }) {
         </ChartCard>
       </div>
 
+      <div className="mb-5">
+        <AssetCard
+          title="Portfolio: MF + Stocks"
+          month={latest.month}
+          stats={[
+            { label: "Current", value: fmtL(portfolioCurrent) },
+            { label: "Invested", value: fmtL(portfolioInvested) },
+            { label: "Profit", value: fmtL(portfolioProfit), toneClass: portfolioProfit >= 0 ? "text-sage" : "text-rust" },
+            { label: "Blended Return", value: fmtPct(portfolioReturnPct), toneClass: portfolioReturnPct >= 0 ? "text-sage" : "text-rust" },
+          ]}
+          summary={`Combined view of Mutual Funds and Stocks: ${fmtL(portfolioCurrent)} current on ${fmtL(portfolioInvested)} invested, as of ${latest.month}.`}
+        >
+          <AllocationPieChart data={portfolioSplit} />
+        </AssetCard>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <AssetCard
           title="Mutual Funds"
@@ -180,11 +224,11 @@ export default function Dashboard({ state }) {
             { label: "Current", value: fmtL(n(latest.mf)) },
             { label: "Invested", value: fmtL(n(latest.mfInvested)) },
             { label: "Profit", value: fmtL(mfProfitVal), toneClass: mfProfitVal >= 0 ? "text-sage" : "text-rust" },
-            { label: "Return", value: fmtPct(mfReturnPct), toneClass: mfReturnPct >= 0 ? "text-sage" : "text-rust" },
+            { label: mfReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(mfReturnPct), toneClass: mfReturnPct >= 0 ? "text-sage" : "text-rust" },
           ]}
           summary={
             latest.mfInvested
-              ? `${fmtL(n(latest.mf))} current on ${fmtL(n(latest.mfInvested))} invested \u2014 ${fmtPct(mfReturnPct)} return as of ${latest.month}.`
+              ? `${fmtL(n(latest.mf))} current on ${fmtL(n(latest.mfInvested))} invested \u2014 ${fmtPct(mfReturnPct)} ${mfReturnInfo.method === "xirr" ? "XIRR" : "return"} as of ${latest.month}.`
               : "Add an MF Invested Amount in Monthly Tracker to see profit and return here."
           }
         >
@@ -198,11 +242,11 @@ export default function Dashboard({ state }) {
             { label: "Current", value: fmtL(n(latest.stocks)) },
             { label: "Invested", value: fmtL(n(latest.stocksInvested)) },
             { label: "Profit", value: fmtL(stocksProfitVal), toneClass: stocksProfitVal >= 0 ? "text-sage" : "text-rust" },
-            { label: "Return", value: fmtPct(stocksReturnPct), toneClass: stocksReturnPct >= 0 ? "text-sage" : "text-rust" },
+            { label: stocksReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(stocksReturnPct), toneClass: stocksReturnPct >= 0 ? "text-sage" : "text-rust" },
           ]}
           summary={
             latest.stocksInvested
-              ? `${fmtL(n(latest.stocks))} current on ${fmtL(n(latest.stocksInvested))} invested \u2014 ${fmtPct(stocksReturnPct)} return as of ${latest.month}.`
+              ? `${fmtL(n(latest.stocks))} current on ${fmtL(n(latest.stocksInvested))} invested \u2014 ${fmtPct(stocksReturnPct)} ${stocksReturnInfo.method === "xirr" ? "XIRR" : "return"} as of ${latest.month}.`
               : "Add a Stocks Invested Amount in Monthly Tracker to see profit and return here."
           }
         >

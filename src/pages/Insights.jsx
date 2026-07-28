@@ -1,16 +1,26 @@
 import { useMemo } from "react";
 import PageHeader from "../components/PageHeader";
 import InsightCard from "../components/InsightCard";
+import ComparisonTable from "../components/ComparisonTable";
 import { computeInsights } from "../lib/insights";
+import { getMoMComparison, getYoYComparison } from "../lib/comparisons";
 import { fmtL, fmtRs, fmtPct } from "../lib/calc";
 
 export default function Insights({ state }) {
   const ins = useMemo(() => computeInsights(state), [state]);
+  const mom = useMemo(
+    () => getMoMComparison(state.monthly, state.expenseMonthly, state.expenseFixed),
+    [state.monthly, state.expenseMonthly, state.expenseFixed]
+  );
+  const yoy = useMemo(
+    () => getYoYComparison(state.monthly, state.expenseMonthly, state.expenseFixed),
+    [state.monthly, state.expenseMonthly, state.expenseFixed]
+  );
 
   const {
     latest, monthsTracked, growth, stable, property, growthPct, stablePct,
     efMonths, expenseTotalRs, totalChange, pctChange, avgMonthlyChange,
-    emi, monthsToPayoff, mfRet, stRet, totalSumAssured, coverageMultiple,
+    emi, monthsToPayoff, mfRet, stRet, mfRetMethod, stRetMethod, totalSumAssured, coverageMultiple,
     hasIncome, savingsRatePct,
   } = ins;
 
@@ -90,7 +100,14 @@ export default function Insights({ state }) {
           body={
             mfRet === null && stRet === null
               ? "Add Invested Amounts for MF and Stocks in Monthly Tracker to compare returns."
-              : `Mutual Funds: ${fmtPct(mfRet)} return. Stocks: ${fmtPct(stRet)} return.${perfLeader ? ` ${perfLeader} is outperforming the other, on this month's figures.` : ""}`
+              : `Mutual Funds: ${fmtPct(mfRet)}${mfRetMethod === "xirr" ? " (XIRR)" : mfRetMethod === "simple" ? " (simple)" : ""}. Stocks: ${fmtPct(stRet)}${stRetMethod === "xirr" ? " (XIRR)" : stRetMethod === "simple" ? " (simple)" : ""}.${perfLeader ? ` ${perfLeader} is outperforming the other.` : ""}`
+          }
+          footnote={
+            mfRetMethod === "simple" || stRetMethod === "simple"
+              ? "XIRR needs Invested Amount logged across at least two different months; showing a simple return until then."
+              : (mfRetMethod === "xirr" || stRetMethod === "xirr")
+              ? "XIRR accounts for when each contribution went in, not just the totals."
+              : undefined
           }
         />
 
@@ -115,6 +132,16 @@ export default function Insights({ state }) {
               ? `On ${fmtL(latest.salaryIncome ?? 0)} + ${fmtL(latest.otherInflow ?? 0)} of inflow this month, you saved ${fmtPct(savingsRatePct)} after expenses.`
               : "Add Salary Income (and Other Inflow, if any) in Monthly Tracker to see your savings rate here and on the Dashboard."
           }
+        />
+      </div>
+
+      <h2 className="font-display font-bold text-xl text-ink mt-10 mb-4">Comparisons</h2>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <ComparisonTable title="Month over month" data={mom} />
+        <ComparisonTable
+          title="Year over year"
+          data={yoy}
+          note={!yoy ? "Shows once you have a tracked month from the same calendar month a year earlier." : undefined}
         />
       </div>
     </div>

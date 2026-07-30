@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 /**
  * Manages a local "draft" copy of one or more state slices so edits only
@@ -11,11 +11,21 @@ export function useEditableDraft(committed, onSave) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(committed);
 
-  // Stay in sync with the store while not editing (e.g. after a global reset)
+  // Serialize committed value so useEffect doesn't run in an infinite loop
+  // when `committed` is a new object/array reference created on every render.
+  const committedSerialized = useMemo(() => {
+    try {
+      return JSON.stringify(committed);
+    } catch {
+      return committed;
+    }
+  }, [committed]);
+
+  // Stay in sync with the store while not editing (e.g. after a global reset or external update)
   useEffect(() => {
     if (!editing) setDraft(committed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [committed, editing]);
+  }, [committedSerialized, editing]);
 
   const startEdit = () => {
     setDraft(committed);

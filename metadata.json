@@ -1,0 +1,6 @@
+{
+  "name": "MyWealthApp - Neon Dark Ledger",
+  "description": "A modern, neon dark mode wealth management and personal ledger application with real-time financial dashboards, insights, projections, and tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

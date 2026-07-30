@@ -15,17 +15,20 @@ function AssetProjectionCard({
   warning, onRemove,
 }) {
   return (
-    <div className="bg-surface rounded-2xl border border-surface-3 page-shadow p-5">
+    <div className="bg-surface/90 backdrop-blur-xl rounded-xl border border-paper-3/80 hover:border-cyan-500/30 transition-all p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
       <div className="flex items-baseline justify-between mb-4 gap-2">
         {editableLabel ? (
           <TextCell value={label} onChange={onLabelChange} width="w-full" />
         ) : (
-          <h3 className="font-display font-bold text-[17px] text-ink">{label}</h3>
+          <h3 className="font-display font-bold text-[17px] text-slate-100 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00f0ff]" />
+            {label}
+          </h3>
         )}
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] uppercase tracking-wide text-ink/40 font-body font-medium">{month}</span>
+          <span className="text-[10px] uppercase tracking-wider text-cyan-400/60 font-body font-semibold">{month}</span>
           {onRemove && (
-            <button onClick={onRemove} className="text-ink/30 hover:text-rust transition-colors cursor-pointer">
+            <button onClick={onRemove} className="text-rose-400/60 hover:text-rose-400 transition-colors cursor-pointer">
               <X size={14} />
             </button>
           )}
@@ -33,45 +36,45 @@ function AssetProjectionCard({
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-2.5">
-        <label className="text-xs font-body text-ink/60">Starting value</label>
+        <label className="text-xs font-body text-slate-300">Starting value</label>
         {editableStarting ? (
           <div className="flex items-center gap-1">
-            <span className="text-xs text-ink/50 font-mono-tab">L</span>
+            <span className="text-xs text-slate-400 font-mono-tab">L</span>
             <NumCell value={principalL} onChange={(v) => onStartingChange(v ?? 0)} width="w-20" />
           </div>
         ) : (
-          <span className="text-xs font-mono-tab text-ink/80">{fmtL(principalL)}</span>
+          <span className="text-xs font-mono-tab text-slate-200 font-medium">{fmtL(principalL)}</span>
         )}
       </div>
 
       {warning && (
-        <div className="flex items-start gap-1.5 text-[11.5px] text-brass bg-brass/10 border border-brass/25 rounded-lg px-2.5 py-2 mb-3 leading-snug">
+        <div className="flex items-start gap-1.5 text-[11.5px] text-cyan-300 bg-cyan-950/40 border border-cyan-500/40 rounded-lg px-2.5 py-2 mb-3 leading-snug">
           <Info size={13} className="shrink-0 mt-[1px]" />
           {warning}
         </div>
       )}
 
       <div className="flex items-center justify-between gap-3 mb-2.5">
-        <label className="text-xs font-body text-ink/60">Expected annual return</label>
+        <label className="text-xs font-body text-slate-300">Expected annual return</label>
         <div className="flex items-center gap-1">
           <NumCell value={assumption.ratePct} onChange={(v) => onRateChange(v ?? 0)} width="w-16" />
-          <span className="text-xs text-ink/50 font-mono-tab">%</span>
+          <span className="text-xs text-slate-400 font-mono-tab">%</span>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-4">
-        <label className="text-xs font-body text-ink/60">Monthly contribution</label>
+        <label className="text-xs font-body text-slate-300">Monthly contribution</label>
         <div className="flex items-center gap-1">
-          <span className="text-xs text-ink/50 font-mono-tab">{"\u20b9"}</span>
+          <span className="text-xs text-slate-400 font-mono-tab">{"\u20b9"}</span>
           <NumCell value={assumption.monthlyContribution} onChange={(v) => onContributionChange(v ?? 0)} width="w-20" />
         </div>
       </div>
 
-      <div className="border-t border-surface-3 pt-3">
-        <div className="text-[10.5px] uppercase tracking-[0.14em] text-ink/45 font-body font-semibold mb-1">
+      <div className="border-t border-paper-3/80 pt-3">
+        <div className="text-[10.5px] uppercase tracking-[0.16em] text-cyan-400/70 font-body font-semibold mb-1">
           Projected value
         </div>
-        <div className="font-display font-bold text-2xl gradient-text tracking-tight">
+        <div className="font-display font-extrabold text-2xl gradient-text tracking-tight">
           {fmtL(futureValue / 100000)}
         </div>
       </div>
@@ -209,25 +212,25 @@ export default function Projections({ state, update }) {
         description={`Future value of ${latest.month}'s balances across your asset classes, assuming the growth rates and monthly contributions you set below. These are your assumptions, not predictions \u2014 change any number to see the outcome shift.`}
       />
 
-      <div className="flex items-center gap-3 mb-6 bg-surface rounded-2xl border border-surface-3 page-shadow px-5 py-4 w-fit flex-wrap">
-        <TrendingUp size={16} className="text-brass" />
-        <span className="text-sm font-body font-medium text-ink/70">Projection horizon</span>
+      <div className="flex items-center gap-3 mb-6 glass-card rounded-2xl border border-slate-800/80 shadow-[0_8px_32px_rgba(0,0,0,0.4)] px-5 py-4 w-fit flex-wrap">
+        <TrendingUp size={16} className="text-emerald-400 neon-text-green" />
+        <span className="text-sm font-body font-medium text-slate-200">Projection horizon</span>
         <input
           type="number"
           min={1}
           max={40}
           value={settings.horizonYears}
           onChange={(e) => setHorizon(Number(e.target.value) || 1)}
-          className="w-16 font-mono-tab text-sm text-center bg-surface-2 border border-surface-3 focus:border-brass rounded-lg px-2 py-1.5 text-ink outline-none"
+          className="w-16 font-mono-tab text-sm text-center bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-lg px-2 py-1.5 text-slate-100 outline-none"
         />
-        <span className="text-sm font-body text-ink/50">years</span>
-        <div className="flex gap-1 ml-2">
+        <span className="text-sm font-body text-slate-400">years</span>
+        <div className="flex gap-1.5 ml-2">
           {[5, 10, 15, 20, 25].map((y) => (
             <button
               key={y}
               onClick={() => setHorizon(y)}
-              className={`text-xs font-body font-semibold px-2.5 py-1 rounded-full transition-colors cursor-pointer
-                ${settings.horizonYears === y ? "gradient-bg text-white" : "bg-surface-2 text-ink/50 hover:text-ink"}`}
+              className={`text-xs font-body font-bold px-3 py-1 rounded-full transition-all cursor-pointer
+                ${settings.horizonYears === y ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.5)]" : "bg-slate-900/80 text-slate-400 hover:text-slate-200 hover:bg-slate-800"}`}
             >
               {y}
             </button>
@@ -236,11 +239,11 @@ export default function Projections({ state, update }) {
       </div>
 
       {!anyContribution && (
-        <div className="flex items-start gap-2 text-[13px] text-ink/70 bg-surface-2 border border-surface-3 rounded-xl px-4 py-3 mb-6 max-w-2xl leading-relaxed">
-          <Info size={14} className="text-brass shrink-0 mt-[1px]" />
+        <div className="flex items-start gap-2.5 text-[13px] text-slate-200 glass-card border border-slate-800/80 rounded-2xl px-4 py-3 mb-6 max-w-2xl leading-relaxed shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+          <Info size={15} className="text-emerald-400 shrink-0 mt-[1px]" />
           <span>
             No monthly contributions set yet, so everything below is projecting on your current balances alone.
-            Add a <strong>Monthly contribution</strong> to any asset card further down to model ongoing SIPs,
+            Add a <strong className="text-emerald-400 font-semibold">Monthly contribution</strong> to any asset card further down to model ongoing SIPs,
             PPF/EPF deposits, or LIC premiums.
           </span>
         </div>
@@ -258,11 +261,14 @@ export default function Projections({ state, update }) {
       </ChartCard>
 
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-display font-bold text-xl text-ink">Asset classes</h2>
+        <h2 className="font-display font-bold text-xl text-slate-100 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
+          Asset classes
+        </h2>
         <button
           onClick={addCustomAsset}
-          className="flex items-center gap-1.5 text-xs font-body font-semibold text-ink/70 hover:text-ink
-                     border border-surface-3 hover:border-brass/40 rounded-full px-3.5 py-2 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-xs font-body font-bold text-emerald-400 hover:text-emerald-300
+                     border border-emerald-500/30 hover:border-emerald-400/60 rounded-full px-3.5 py-2 transition-all cursor-pointer glass-card shadow-[0_0_10px_rgba(0,0,0,0.3)]"
         >
           <Plus size={13} />
           Add asset class
@@ -308,7 +314,7 @@ export default function Projections({ state, update }) {
         ))}
       </div>
 
-      <p className="text-xs text-ink/35 font-body mt-8 max-w-2xl leading-relaxed">
+      <p className="text-xs text-slate-400/70 font-body mt-8 max-w-2xl leading-relaxed">
         {"This is a compounding calculator, not a forecast \u2014 actual returns for market-linked assets (Mutual Funds, Stocks) vary year to year and can be negative in some years. PPF and EPF rates are set by the government and change periodically. Nothing here is investment advice; it simply runs the numbers on the assumptions you choose."}
       </p>
     </div>

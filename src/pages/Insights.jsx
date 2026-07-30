@@ -135,7 +135,10 @@ export default function Insights({ state }) {
         />
       </div>
 
-      <h2 className="font-display font-bold text-xl text-ink mt-10 mb-4">Comparisons</h2>
+      <h2 className="font-display font-bold text-xl text-slate-100 flex items-center gap-2 mt-10 mb-4">
+        <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
+        Comparisons
+      </h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <ComparisonTable title="Month over month" data={mom} />
         <ComparisonTable

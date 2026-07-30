@@ -108,9 +108,9 @@ export default function Dashboard({ state }) {
       />
 
       {milestone && (
-        <div className="flex items-center gap-3 mb-6 gradient-bg rounded-2xl px-5 py-3.5 shadow-[0_4px_20px_-6px_rgba(155,114,203,0.5)]">
-          <Sparkles size={16} className="text-white shrink-0" />
-          <span className="text-sm font-body font-semibold text-white">
+        <div className="flex items-center gap-3 mb-6 bg-emerald-500 rounded-2xl px-5 py-3.5 shadow-[0_0_25px_rgba(16,185,129,0.5)] border border-emerald-400/50">
+          <Sparkles size={18} className="text-slate-950 shrink-0" strokeWidth={2.5} />
+          <span className="text-sm font-body font-bold text-slate-950">
             {`Milestone reached \u2014 net worth crossed ${fmtL(milestone)} this month.`}
           </span>
         </div>

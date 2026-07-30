@@ -65,15 +65,15 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="bg-surface rounded-2xl border border-surface-3 overflow-x-auto page-shadow">
+      <div className="glass-card rounded-2xl border border-slate-800/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
-            <tr className="border-b border-surface-3">
+            <tr className="border-b border-slate-800 bg-slate-900/90">
               {COLS.map((c) => (
                 <th
                   key={c.key}
-                  className={`text-right font-body font-semibold text-ink/70 px-2 py-2 whitespace-nowrap text-[11px] uppercase tracking-wide
-                    ${c.sticky ? "sticky left-0 z-20 bg-surface text-left shadow-[2px_0_4px_rgba(0,0,0,0.06)]" : ""}`}
+                  className={`text-right font-body font-bold text-emerald-400 px-3 py-3 whitespace-nowrap text-[11px] uppercase tracking-wider
+                    ${c.sticky ? "sticky left-0 z-20 bg-[#0b0f19] text-left shadow-[2px_0_10px_rgba(0,0,0,0.5)]" : ""}`}
                 >
                   {c.label}
                 </th>
@@ -83,17 +83,18 @@ export default function MonthlyTracker({ state, update }) {
           </thead>
           <tbody>
             {draft.map((r, idx) => {
-              const rowBg = idx % 2 ? "bg-surface-2/60" : "bg-surface";
+              const rowBg = idx % 2 ? "bg-slate-900/60" : "bg-slate-950/60";
+              const stickyBg = idx % 2 ? "bg-[#0f172a]" : "bg-[#020617]";
               return (
-                <tr key={r.id}>
+                <tr key={r.id} className="hover:bg-emerald-500/10 transition-colors">
                   {COLS.map((c) => {
                     if (c.type === "computed") {
                       const val = c.compute(r);
                       return (
                         <td
                           key={c.key}
-                          className={`px-2 py-1 text-right font-mono-tab whitespace-nowrap ${rowBg}
-                            ${c.emphasize ? "font-semibold text-[color:var(--color-brass)]" : "text-ink/70"}`}
+                          className={`px-3 py-2 text-right font-mono-tab whitespace-nowrap ${rowBg}
+                            ${c.emphasize ? "font-extrabold text-emerald-400 neon-text-green" : "text-slate-300 font-medium"}`}
                         >
                           {fmtL(val)}
                         </td>
@@ -102,7 +103,7 @@ export default function MonthlyTracker({ state, update }) {
                     return (
                       <td
                         key={c.key}
-                        className={`px-1 py-1 ${c.sticky ? `sticky left-0 z-10 ${rowBg} shadow-[2px_0_4px_rgba(0,0,0,0.06)]` : rowBg}`}
+                        className={`px-1 py-1.5 ${c.sticky ? `sticky left-0 z-10 ${stickyBg} shadow-[2px_0_10px_rgba(0,0,0,0.5)]` : rowBg}`}
                       >
                         {c.type === "text" ? (
                           <TextCell value={r[c.key]} onChange={(v) => setField(r.id, c.key, v)} width="w-32" disabled={!editing} />
@@ -117,7 +118,7 @@ export default function MonthlyTracker({ state, update }) {
                       <button
                         onClick={() => removeMonth(r.id)}
                         aria-label={`Remove ${r.month}`}
-                        className="text-ink/30 hover:text-rust transition-colors px-1 cursor-pointer"
+                        className="text-rose-400/50 hover:text-rose-400 font-bold transition-colors px-1 cursor-pointer"
                       >
                         &times;
                       </button>
@@ -133,7 +134,7 @@ export default function MonthlyTracker({ state, update }) {
       {editing && (
         <button
           onClick={addMonth}
-          className="mt-4 font-body text-sm gradient-bg text-white px-5 py-2.5 rounded-full font-semibold shadow-[0_4px_14px_-4px_rgba(155,114,203,0.6)] hover:brightness-110 transition-colors cursor-pointer"
+          className="mt-4 font-body text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
         >
           + Add month
         </button>

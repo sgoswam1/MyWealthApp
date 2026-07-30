@@ -2,14 +2,14 @@ export default function PageHeader({ eyebrow, title, description }) {
   return (
     <div className="mb-9">
       {eyebrow && (
-        <div className="text-[11px] uppercase tracking-[0.22em] text-brass font-body font-semibold mb-2">
+        <div className="text-[11px] uppercase tracking-[0.25em] text-emerald-400 font-body font-bold mb-2 neon-text-green">
           {eyebrow}
         </div>
       )}
-      <h1 className="font-display font-bold text-3xl md:text-[38px] text-ink tracking-tight">{title}</h1>
+      <h1 className="font-display font-extrabold text-3xl md:text-[38px] text-slate-100 tracking-tight">{title}</h1>
       <div className="stitch-rule mt-4 mb-3" />
       {description && (
-        <p className="text-sm text-ink/55 font-body max-w-2xl leading-relaxed">{description}</p>
+        <p className="text-sm text-slate-300/80 font-body max-w-2xl leading-relaxed font-medium">{description}</p>
       )}
     </div>
   );

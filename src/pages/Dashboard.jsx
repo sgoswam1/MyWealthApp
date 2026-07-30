@@ -77,6 +77,16 @@ export default function Dashboard({ state }) {
     { name: "Stocks", value: n(latest.stocks) },
   ].filter((d) => d.value > 0);
 
+  const liquidHoldings = n(latest.mf) + n(latest.stocks) + n(latest.bankFd) + n(latest.emergencyFund) + n(latest.backupSalary);
+  const propertyHoldings = n(latest.propertyTracked) + n(latest.propertyOther);
+  const lockedHoldings = n(latest.ppf) + n(latest.epf);
+  const liquidShare = latest.assets > 0 ? liquidHoldings / latest.assets : null;
+  const liquiditySplit = [
+    { name: "Liquid", value: liquidHoldings },
+    { name: "Property", value: propertyHoldings },
+    { name: "Locked (PPF/EPF)", value: lockedHoldings },
+  ].filter((d) => d.value > 0);
+
   const MILESTONE_STEP = 25; // Rs Lakhs
   const milestone =
     prev && Math.floor(prev.net / MILESTONE_STEP) < Math.floor(latest.net / MILESTONE_STEP)
@@ -144,6 +154,22 @@ export default function Dashboard({ state }) {
               : `You saved ${fmtPct(latestSavingsRate)} of ${fmtL(n(latest.salaryIncome) + n(latest.otherInflow))} of inflow after ${fmtRs(latestExpenseTotalRs)} of expenses this month.`
           }
         />
+      </div>
+
+      <div className="mb-5">
+        <AssetCard
+          title="Liquid vs Property Holdings"
+          month={latest.month}
+          stats={[
+            { label: "Liquid Holdings", value: fmtL(liquidHoldings), toneClass: "text-sage" },
+            { label: "Property Holdings", value: fmtL(propertyHoldings), toneClass: "text-brass" },
+            { label: "Locked (PPF/EPF)", value: fmtL(lockedHoldings) },
+            { label: "Liquid Share", value: fmtPct(liquidShare) },
+          ]}
+          summary={`Liquid Holdings = Mutual Funds + Stocks + Bank FD + Emergency Fund + Backup Salary \u2014 what you could realistically turn into cash within days or weeks. PPF/EPF are shown separately since they're locked until maturity, and Property is shown separately since it takes time to sell.`}
+        >
+          <AllocationPieChart data={liquiditySplit} />
+        </AssetCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">

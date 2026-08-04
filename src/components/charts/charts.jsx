@@ -97,7 +97,7 @@ export function NetWorthTrendChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} interval="preserveStartEnd" />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}L`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Number(v).toFixed(1)}L`} />
         <Tooltip content={tooltipContent} />
         <Area
           type="monotone"
@@ -111,6 +111,7 @@ export function NetWorthTrendChart({ data }) {
           <LabelList
             dataKey="netWorth"
             position="top"
+            formatter={(v) => (v != null && !isNaN(v) ? `\u20b9${Number(v).toFixed(2)}L` : "")}
             style={{ fontSize: 10, fill: theme.textPrimary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Area>
@@ -252,6 +253,7 @@ export function SavingsRateTrendChart({ data }) {
           <LabelList
             dataKey="rate"
             position="top"
+            formatter={(v) => (v != null && !isNaN(v) ? `${Math.round(v * 100)}%` : "")}
             style={{ fontSize: 10, fill: theme.primary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Area>
@@ -280,7 +282,7 @@ export function ExpenseTrendChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} interval="preserveStartEnd" />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `\u20b9${Math.round(v / 1000)}k`} />
         <Tooltip
           cursor={{ fill: "rgba(244, 63, 94, 0.06)", radius: 8 }}
           content={tooltipContent}
@@ -289,6 +291,7 @@ export function ExpenseTrendChart({ data }) {
           <LabelList
             dataKey="total"
             position="top"
+            formatter={(v) => (v != null && !isNaN(v) && v > 0 ? `\u20b9${Math.round(v).toLocaleString("en-IN")}` : "")}
             style={{ fontSize: 10, fill: theme.textPrimary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Bar>

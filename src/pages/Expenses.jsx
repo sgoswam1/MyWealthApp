@@ -55,12 +55,18 @@ export default function Expenses({ state, update }) {
         <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
           <table className="min-w-full text-[13px]">
             <thead>
-              <tr className="border-b border-[var(--border-subtle)] bg-[var(--color-paper-2)]">
-                <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Item</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Annual (Rs)</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Monthly equiv.</th>
-                <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Notes</th>
-                <th></th>
+              <tr>
+                {["Item", "Annual (Rs)", "Monthly equiv.", "Notes"].map((label, i) => (
+                  <th
+                    key={label}
+                    className={`${i === 0 || i === 3 ? "text-left" : "text-right"} font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider
+                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
+                    style={{ top: "var(--app-header-height)" }}
+                  >
+                    {label}
+                  </th>
+                ))}
+                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]" style={{ top: "var(--app-header-height)" }}></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]/60">
@@ -99,14 +105,18 @@ export default function Expenses({ state, update }) {
         <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
           <table className="min-w-full text-[13px]">
             <thead>
-              <tr className="border-b border-[var(--border-subtle)] bg-[var(--color-paper-2)]">
-                <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Month</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Rent</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">EMI</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Groceries + Travel + Other</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Amortised annual</th>
-                <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Total</th>
-                <th></th>
+              <tr>
+                {["Month", "Rent", "EMI", "Groceries + Travel + Other", "Amortised annual", "Total"].map((label, i) => (
+                  <th
+                    key={label}
+                    className={`${i === 0 ? "text-left" : "text-right"} font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider
+                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
+                    style={{ top: "var(--app-header-height)" }}
+                  >
+                    {label}
+                  </th>
+                ))}
+                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]" style={{ top: "var(--app-header-height)" }}></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]/60">

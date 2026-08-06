@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Sparkles, LayoutDashboard, Lightbulb, Table2, Receipt, ShieldCheck, TrendingUp, Download, RotateCcw, Loader2 } from "lucide-react";
 import { useLedgerStore } from "./lib/storage";
 import { exportWorkbook } from "./lib/exportExcel";
@@ -40,6 +40,22 @@ export default function App() {
     createCode, tryExistingCode, createWithCode, changeCode,
   } = useLedgerStore(DEFAULTS);
   const [tab, setTab] = useState("dashboard");
+  const headerRef = useRef(null);
+
+  // Measure the actual header height (it wraps to more lines on narrow
+  // screens) and expose it as a CSS var so sticky table headers can sit
+  // exactly below it, on any screen size or theme.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const setHeight = () => {
+      document.documentElement.style.setProperty("--app-header-height", `${el.offsetHeight}px`);
+    };
+    setHeight();
+    const observer = new ResizeObserver(setHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [tab]);
 
   if (phase === "checking") {
     return (
@@ -70,6 +86,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] transition-colors duration-300">
       <header
+        ref={headerRef}
         style={{
           backgroundColor: theme.isDark ? "rgba(10, 14, 26, 0.85)" : "rgba(255, 255, 255, 0.88)",
           borderColor: theme.isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)",

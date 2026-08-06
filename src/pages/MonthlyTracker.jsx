@@ -65,7 +65,7 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] overflow-x-auto overflow-y-visible shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] overflow-auto max-h-[75vh] shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
             <tr>
@@ -73,17 +73,13 @@ export default function MonthlyTracker({ state, update }) {
                 <th
                   key={c.key}
                   className={`text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 whitespace-nowrap text-[11px] uppercase tracking-wider
-                    bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky shadow-[0_4px_12px_rgba(0,0,0,0.35)]
+                    bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 shadow-[0_4px_12px_rgba(0,0,0,0.35)]
                     ${c.sticky ? "left-0 z-40 text-left shadow-[2px_0_10px_rgba(0,0,0,0.5)]" : "z-30"}`}
-                  style={{ top: "var(--app-header-height)" }}
                 >
                   {c.label}
                 </th>
               ))}
-              <th
-                className="px-2 py-2 bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
-                style={{ top: "var(--app-header-height)" }}
-              ></th>
+              <th className="px-2 py-2 bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]"></th>
             </tr>
           </thead>
           <tbody>

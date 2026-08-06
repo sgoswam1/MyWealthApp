@@ -6,10 +6,6 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-:root {
-  --app-header-height: 112px;
-}
-
 /* Base Theme Configurations */
 :root, [data-theme="emerald"] {
   --color-paper: #020617;

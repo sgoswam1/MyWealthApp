@@ -52,7 +52,7 @@ export default function Expenses({ state, update }) {
           <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
           Annual / fixed items
         </h2>
-        <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-x-auto overflow-y-visible shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+        <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-auto max-h-[60vh] shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
           <table className="min-w-full text-[13px]">
             <thead>
               <tr>
@@ -60,13 +60,12 @@ export default function Expenses({ state, update }) {
                   <th
                     key={label}
                     className={`${i === 0 || i === 3 ? "text-left" : "text-right"} font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider
-                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
-                    style={{ top: "var(--app-header-height)" }}
+                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
                   >
                     {label}
                   </th>
                 ))}
-                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]" style={{ top: "var(--app-header-height)" }}></th>
+                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]/60">
@@ -102,7 +101,7 @@ export default function Expenses({ state, update }) {
           <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
           Monthly expense log
         </h2>
-        <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-x-auto overflow-y-visible shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+        <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-auto max-h-[60vh] shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
           <table className="min-w-full text-[13px]">
             <thead>
               <tr>
@@ -110,13 +109,12 @@ export default function Expenses({ state, update }) {
                   <th
                     key={label}
                     className={`${i === 0 ? "text-left" : "text-right"} font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider
-                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
-                    style={{ top: "var(--app-header-height)" }}
+                                bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]`}
                   >
                     {label}
                   </th>
                 ))}
-                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]" style={{ top: "var(--app-header-height)" }}></th>
+                <th className="bg-[var(--color-paper-2)] border-b border-[var(--border-subtle)] sticky top-0 z-30 shadow-[0_4px_12px_rgba(0,0,0,0.35)]"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]/60">

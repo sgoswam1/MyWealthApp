@@ -161,8 +161,8 @@ export default function Dashboard({ state }) {
           title="Liquid vs Property Holdings"
           month={latest.month}
           stats={[
-            { label: "Liquid Holdings", value: fmtL(liquidHoldings), toneClass: "text-sage" },
-            { label: "Property Holdings", value: fmtL(propertyHoldings), toneClass: "text-brass" },
+            { label: "Liquid Holdings", value: fmtL(liquidHoldings), toneClass: "text-emerald-400" },
+            { label: "Property Holdings", value: fmtL(propertyHoldings), toneClass: "text-[var(--color-primary)]" },
             { label: "Locked (PPF/EPF)", value: fmtL(lockedHoldings) },
             { label: "Liquid Share", value: fmtPct(liquidShare) },
           ]}
@@ -233,8 +233,8 @@ export default function Dashboard({ state }) {
           stats={[
             { label: "Current", value: fmtL(portfolioCurrent) },
             { label: "Invested", value: fmtL(portfolioInvested) },
-            { label: "Profit", value: fmtL(portfolioProfit), toneClass: portfolioProfit >= 0 ? "text-sage" : "text-rust" },
-            { label: "Blended Return", value: fmtPct(portfolioReturnPct), toneClass: portfolioReturnPct >= 0 ? "text-sage" : "text-rust" },
+            { label: "Profit", value: fmtL(portfolioProfit), toneClass: portfolioProfit >= 0 ? "text-emerald-400" : "text-rose-400" },
+            { label: "Blended Return", value: fmtPct(portfolioReturnPct), toneClass: portfolioReturnPct >= 0 ? "text-emerald-400" : "text-rose-400" },
           ]}
           summary={`Combined view of Mutual Funds and Stocks: ${fmtL(portfolioCurrent)} current on ${fmtL(portfolioInvested)} invested, as of ${latest.month}.`}
         >
@@ -249,8 +249,8 @@ export default function Dashboard({ state }) {
           stats={[
             { label: "Current", value: fmtL(n(latest.mf)) },
             { label: "Invested", value: fmtL(n(latest.mfInvested)) },
-            { label: "Profit", value: fmtL(mfProfitVal), toneClass: mfProfitVal >= 0 ? "text-sage" : "text-rust" },
-            { label: mfReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(mfReturnPct), toneClass: mfReturnPct >= 0 ? "text-sage" : "text-rust" },
+            { label: "Profit", value: fmtL(mfProfitVal), toneClass: mfProfitVal >= 0 ? "text-emerald-400" : "text-rose-400" },
+            { label: mfReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(mfReturnPct), toneClass: mfReturnPct >= 0 ? "text-emerald-400" : "text-rose-400" },
           ]}
           summary={
             latest.mfInvested
@@ -267,8 +267,8 @@ export default function Dashboard({ state }) {
           stats={[
             { label: "Current", value: fmtL(n(latest.stocks)) },
             { label: "Invested", value: fmtL(n(latest.stocksInvested)) },
-            { label: "Profit", value: fmtL(stocksProfitVal), toneClass: stocksProfitVal >= 0 ? "text-sage" : "text-rust" },
-            { label: stocksReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(stocksReturnPct), toneClass: stocksReturnPct >= 0 ? "text-sage" : "text-rust" },
+            { label: "Profit", value: fmtL(stocksProfitVal), toneClass: stocksProfitVal >= 0 ? "text-emerald-400" : "text-rose-400" },
+            { label: stocksReturnInfo.method === "xirr" ? "XIRR" : "Return", value: fmtPct(stocksReturnPct), toneClass: stocksReturnPct >= 0 ? "text-emerald-400" : "text-rose-400" },
           ]}
           summary={
             latest.stocksInvested

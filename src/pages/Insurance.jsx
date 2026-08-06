@@ -35,24 +35,24 @@ export default function Insurance({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="glass-card rounded-2xl border border-slate-800/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <div className="glass-card rounded-2xl border border-[var(--border-subtle)]/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         <table className="min-w-full text-[13px]">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-900/90">
-              <th className="text-left font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Policy Type</th>
-              <th className="text-left font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Provider</th>
-              <th className="text-right font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Sum Assured (Rs)</th>
-              <th className="text-right font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Current Value (Rs)</th>
-              <th className="text-right font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Premium (Rs/yr)</th>
-              <th className="text-left font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Frequency</th>
-              <th className="text-left font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Next Due</th>
-              <th className="text-left font-body font-bold text-emerald-400 px-3 py-3 text-[11px] uppercase tracking-wider">Notes</th>
+            <tr className="border-b border-[var(--border-subtle)] bg-[var(--color-paper-2)]">
+              <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Policy Type</th>
+              <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Provider</th>
+              <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Sum Assured (Rs)</th>
+              <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Current Value (Rs)</th>
+              <th className="text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Premium (Rs/yr)</th>
+              <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Frequency</th>
+              <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Next Due</th>
+              <th className="text-left font-body font-bold text-[var(--color-primary)] px-3 py-3 text-[11px] uppercase tracking-wider">Notes</th>
               <th></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
+          <tbody className="divide-y divide-[var(--border-subtle)]/60">
             {draft.map((p, idx) => (
-              <tr key={p.id} className={`${idx % 2 ? "bg-slate-900/60" : "bg-slate-950/60"} hover:bg-emerald-500/10 transition-colors`}>
+              <tr key={p.id} className={`${idx % 2 ? "bg-[var(--color-paper-2)]/60" : "bg-[var(--color-paper)]/60"} hover:bg-[var(--color-primary)]/10 transition-colors`}>
                 <td className="px-2 py-1.5"><TextCell value={p.type} onChange={(v) => setField(p.id, "type", v)} width="w-40" disabled={!editing} /></td>
                 <td className="px-2 py-1.5"><TextCell value={p.provider} onChange={(v) => setField(p.id, "provider", v)} width="w-32" disabled={!editing} /></td>
                 <td className="px-2 py-1.5"><NumCell value={p.sumAssured} onChange={(v) => setField(p.id, "sumAssured", v)} width="w-28" disabled={!editing} /></td>
@@ -66,22 +66,22 @@ export default function Insurance({ state, update }) {
                 </td>
               </tr>
             ))}
-            <tr className="border-t border-slate-800 bg-slate-900/90 font-bold">
-              <td className="px-3.5 py-3 text-slate-100">Total premium / yr</td>
+            <tr className="border-t border-[var(--border-subtle)] bg-[var(--color-paper-2)] font-bold">
+              <td className="px-3.5 py-3 text-[var(--color-ink)]">Total premium / yr</td>
               <td colSpan={3}></td>
-              <td className="px-3.5 py-3 text-right font-mono-tab text-emerald-400 text-sm neon-text-green">{fmtRs(totalPremium)}</td>
+              <td className="px-3.5 py-3 text-right font-mono-tab text-sm neon-text-green">{fmtRs(totalPremium)}</td>
               <td colSpan={4}></td>
             </tr>
           </tbody>
         </table>
       </div>
       {editing && (
-        <button onClick={addPolicy} className="mt-4 font-body text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer">
+        <button onClick={addPolicy} className="mt-4 font-body text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_20px_var(--glow-primary)] transition-all cursor-pointer">
           + Add policy
         </button>
       )}
 
-      <p className="text-xs text-slate-400/70 font-body mt-6 max-w-xl">
+      <p className="text-xs text-[var(--color-ink-muted)]/70 font-body mt-6 max-w-xl">
         {"Note: a combined premium of \u20b91,25,000/yr was given as a total across term, LIC, and medical \u2014 split it across the rows above once you have the individual figures."}
       </p>
     </div>

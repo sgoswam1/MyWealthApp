@@ -43,8 +43,8 @@ export default function App() {
 
   if (phase === "checking") {
     return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <div className="flex items-center gap-2.5 text-ink/50 font-body text-sm">
+      <div className="min-h-screen bg-[var(--color-paper)] flex items-center justify-center">
+        <div className="flex items-center gap-2.5 text-[var(--color-ink-muted)] font-body text-sm">
           <Loader2 size={16} className="animate-spin" />
           Loading your ledger&hellip;
         </div>
@@ -58,8 +58,8 @@ export default function App() {
 
   if (cloud && phase === "loading") {
     return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <div className="flex items-center gap-2.5 text-ink/50 font-body text-sm">
+      <div className="min-h-screen bg-[var(--color-paper)] flex items-center justify-center">
+        <div className="flex items-center gap-2.5 text-[var(--color-ink-muted)] font-body text-sm">
           <Loader2 size={16} className="animate-spin" />
           Loading your ledger&hellip;
         </div>
@@ -68,7 +68,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] transition-colors duration-300">
       <header
         style={{
           backgroundColor: theme.isDark ? "rgba(10, 14, 26, 0.85)" : "rgba(255, 255, 255, 0.88)",
@@ -89,7 +89,7 @@ export default function App() {
                 <div style={{ color: theme.primary }} className="text-[10px] uppercase tracking-[0.3em] font-body font-semibold">
                   Personal Ledger
                 </div>
-                <div className="font-display font-bold text-[20px] text-slate-100 tracking-tight flex items-center gap-1.5" style={{ color: theme.textPrimary }}>
+                <div className="font-display font-bold text-[20px] tracking-tight flex items-center gap-1.5" style={{ color: theme.textPrimary }}>
                   Wealth<span style={{ color: theme.primary }} className="neon-text-green">App</span>
                 </div>
               </div>

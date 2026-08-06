@@ -80,7 +80,7 @@ function Empty({ label }) {
 
 export function NetWorthTrendChart({ data }) {
   const { theme } = useTheme();
-  const formatTooltip = useCallback((v) => [`\u20b9${Number(v).toFixed(2)}L`, "Net worth"], []);
+  const formatTooltip = useCallback((v) => [`\u20b9${Number(v).toFixed(1)}L`, "Net worth"], []);
   const tooltipContent = useMemo(() => <CustomTooltip formatter={formatTooltip} />, [formatTooltip]);
 
   if (!data || !data.length) return <Empty label="Add months to see the trend" />;
@@ -97,7 +97,7 @@ export function NetWorthTrendChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} interval="preserveStartEnd" />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Number(v).toFixed(1)}L`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v)}L`} />
         <Tooltip content={tooltipContent} />
         <Area
           type="monotone"
@@ -111,7 +111,7 @@ export function NetWorthTrendChart({ data }) {
           <LabelList
             dataKey="netWorth"
             position="top"
-            formatter={(v) => (v != null && !isNaN(v) ? `\u20b9${Number(v).toFixed(2)}L` : "")}
+            formatter={(v) => `${Math.round(v)}L`}
             style={{ fontSize: 10, fill: theme.textPrimary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Area>
@@ -128,7 +128,7 @@ export function AllocationPieChart({ data }) {
 
   const formatTooltip = useCallback(
     (v, name) => [
-      `\u20b9${Number(v).toFixed(2)}L (${totalValue ? Math.round((v / totalValue) * 100) : 0}%)`,
+      `\u20b9${Number(v).toFixed(1)}L (${totalValue ? Math.round((v / totalValue) * 100) : 0}%)`,
       name,
     ],
     [totalValue]
@@ -253,7 +253,7 @@ export function SavingsRateTrendChart({ data }) {
           <LabelList
             dataKey="rate"
             position="top"
-            formatter={(v) => (v != null && !isNaN(v) ? `${Math.round(v * 100)}%` : "")}
+            formatter={(v) => (v === null || v === undefined ? "" : `${Math.round(v * 100)}%`)}
             style={{ fontSize: 10, fill: theme.primary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Area>
@@ -282,7 +282,7 @@ export function ExpenseTrendChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} interval="preserveStartEnd" />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `\u20b9${Math.round(v / 1000)}k`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
         <Tooltip
           cursor={{ fill: "rgba(244, 63, 94, 0.06)", radius: 8 }}
           content={tooltipContent}
@@ -291,7 +291,7 @@ export function ExpenseTrendChart({ data }) {
           <LabelList
             dataKey="total"
             position="top"
-            formatter={(v) => (v != null && !isNaN(v) && v > 0 ? `\u20b9${Math.round(v).toLocaleString("en-IN")}` : "")}
+            formatter={(v) => (v > 0 ? `\u20b9${Math.round(v / 1000)}k` : "")}
             style={{ fontSize: 10, fill: theme.textPrimary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Bar>
@@ -302,7 +302,7 @@ export function ExpenseTrendChart({ data }) {
 
 export function AssetGrowthComparisonChart({ data }) {
   const { theme } = useTheme();
-  const formatTooltip = useCallback((v) => [`\u20b9${Number(v).toFixed(2)}L`], []);
+  const formatTooltip = useCallback((v) => [`\u20b9${Number(v).toFixed(1)}L`], []);
   const tooltipContent = useMemo(() => <CustomTooltip formatter={formatTooltip} />, [formatTooltip]);
 
   const hasAny = data && data.some((d) => d.invested > 0 || d.profit > 0);
@@ -324,7 +324,7 @@ export function AssetGrowthComparisonChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="name" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}L`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v)}L`} />
         <Tooltip
           cursor={{ fill: "rgba(255, 255, 255, 0.03)", radius: 8 }}
           content={tooltipContent}
@@ -339,7 +339,7 @@ export function AssetGrowthComparisonChart({ data }) {
           <LabelList
             dataKey="invested"
             position="top"
-            formatter={(v) => (v ? `\u20b9${Number(v).toFixed(1)}L` : "")}
+            formatter={(v) => (v ? `\u20b9${Math.round(v)}L` : "")}
             style={{ fontSize: 10, fill: theme.secondary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Bar>
@@ -347,7 +347,7 @@ export function AssetGrowthComparisonChart({ data }) {
           <LabelList
             dataKey="profit"
             position="top"
-            formatter={(v) => (v ? `\u20b9${Number(v).toFixed(1)}L` : "")}
+            formatter={(v) => (v ? `\u20b9${Math.round(v)}L` : "")}
             style={{ fontSize: 10, fill: theme.primary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Bar>
@@ -385,6 +385,7 @@ export function InsuranceCoverageChart({ data }) {
           <LabelList
             dataKey="value"
             position="right"
+            formatter={(v) => (v > 0 ? `\u20b9${(v / 100000).toFixed(1)}L` : "")}
             style={{ fontSize: 10, fill: theme.textPrimary, fontFamily: "JetBrains Mono", fontWeight: 700 }}
           />
         </Bar>
@@ -429,7 +430,7 @@ export function ProjectionsStackedChart({ data, series }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="year" tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} tickFormatter={(v) => `Yr ${v}`} />
-        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}L`} />
+        <YAxis tick={{ fontSize: 11, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v)}L`} />
         <Tooltip content={tooltipContent} />
         <Legend
           verticalAlign="top"
@@ -457,7 +458,7 @@ export function ProjectionsStackedChart({ data, series }) {
 
 export function PortfolioVsInvestedChart({ data }) {
   const { theme } = useTheme();
-  const formatTooltip = useCallback((v, name) => [`\u20b9${Number(v).toFixed(2)}L`, name], []);
+  const formatTooltip = useCallback((v, name) => [`\u20b9${Number(v).toFixed(1)}L`, name], []);
   const tooltipContent = useMemo(() => <CustomTooltip formatter={formatTooltip} />, [formatTooltip]);
 
   const hasAny = data && data.some((d) => d.current > 0 || d.invested > 0);
@@ -475,7 +476,7 @@ export function PortfolioVsInvestedChart({ data }) {
         </defs>
         <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
         <XAxis dataKey="month" tick={{ fontSize: 10, fill: theme.textMuted }} tickLine={false} axisLine={{ stroke: gridColor }} interval="preserveStartEnd" />
-        <YAxis tick={{ fontSize: 10, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}L`} width={34} />
+        <YAxis tick={{ fontSize: 10, fill: theme.textMuted }} tickLine={false} axisLine={false} tickFormatter={(v) => `${Math.round(v)}L`} width={34} />
         <Tooltip content={tooltipContent} />
         <Legend
           verticalAlign="top"

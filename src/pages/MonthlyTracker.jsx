@@ -65,15 +65,15 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="glass-card rounded-2xl border border-slate-800/80 overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-900/90">
+            <tr className="border-b border-[var(--border-subtle)] bg-[var(--color-paper-2)]">
               {COLS.map((c) => (
                 <th
                   key={c.key}
-                  className={`text-right font-body font-bold text-emerald-400 px-3 py-3 whitespace-nowrap text-[11px] uppercase tracking-wider
-                    ${c.sticky ? "sticky left-0 z-20 bg-[#0b0f19] text-left shadow-[2px_0_10px_rgba(0,0,0,0.5)]" : ""}`}
+                  className={`text-right font-body font-bold text-[var(--color-primary)] px-3 py-3 whitespace-nowrap text-[11px] uppercase tracking-wider
+                    ${c.sticky ? "sticky left-0 z-20 bg-[var(--color-paper-2)] text-left shadow-[2px_0_10px_rgba(0,0,0,0.5)]" : ""}`}
                 >
                   {c.label}
                 </th>
@@ -83,10 +83,10 @@ export default function MonthlyTracker({ state, update }) {
           </thead>
           <tbody>
             {draft.map((r, idx) => {
-              const rowBg = idx % 2 ? "bg-slate-900/60" : "bg-slate-950/60";
-              const stickyBg = idx % 2 ? "bg-[#0f172a]" : "bg-[#020617]";
+              const rowBg = idx % 2 ? "bg-[var(--color-paper-2)]/60" : "bg-[var(--color-paper)]/60";
+              const stickyBg = idx % 2 ? "bg-[var(--color-paper-2)]" : "bg-[var(--color-paper)]";
               return (
-                <tr key={r.id} className="hover:bg-emerald-500/10 transition-colors">
+                <tr key={r.id} className="hover:bg-[var(--color-primary)]/10 transition-colors">
                   {COLS.map((c) => {
                     if (c.type === "computed") {
                       const val = c.compute(r);
@@ -94,7 +94,7 @@ export default function MonthlyTracker({ state, update }) {
                         <td
                           key={c.key}
                           className={`px-3 py-2 text-right font-mono-tab whitespace-nowrap ${rowBg}
-                            ${c.emphasize ? "font-extrabold text-emerald-400 neon-text-green" : "text-slate-300 font-medium"}`}
+                            ${c.emphasize ? "font-extrabold neon-text-green" : "text-[var(--color-ink)]/90 font-medium"}`}
                         >
                           {fmtL(val)}
                         </td>
@@ -118,7 +118,7 @@ export default function MonthlyTracker({ state, update }) {
                       <button
                         onClick={() => removeMonth(r.id)}
                         aria-label={`Remove ${r.month}`}
-                        className="text-rose-400/50 hover:text-rose-400 font-bold transition-colors px-1 cursor-pointer"
+                        className="text-rose-400/60 hover:text-rose-400 font-bold transition-colors px-1 cursor-pointer"
                       >
                         &times;
                       </button>
@@ -134,7 +134,7 @@ export default function MonthlyTracker({ state, update }) {
       {editing && (
         <button
           onClick={addMonth}
-          className="mt-4 font-body text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
+          className="mt-4 font-body text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_20px_var(--glow-primary)] transition-all cursor-pointer"
         >
           + Add month
         </button>

@@ -65,7 +65,7 @@ export default function MonthlyTracker({ state, update }) {
 
       <EditBar editing={editing} onEdit={startEdit} onSave={save} onReset={reset} />
 
-      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] overflow-x-auto shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] overflow-x-auto overflow-y-visible shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         <table className="min-w-max text-[13px] border-separate border-spacing-0">
           <thead>
             <tr>

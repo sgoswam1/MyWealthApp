@@ -1,40 +1,76 @@
+import { useState } from "react";
+import { Info } from "lucide-react";
+
 export default function AssetCard({ title, month, stats, children, summary }) {
+  const [showInfo, setShowInfo] = useState(false);
+
   return (
-    <div
-      className="relative z-0 hover:z-40 group glass-card rounded-2xl border border-[var(--border-subtle)] p-5
-                 hover:border-[var(--border-highlight)] cursor-pointer transition-all duration-200 hover:-translate-y-1
-                 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_var(--glow-primary)]"
-    >
-      <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-display font-bold text-[18px] text-[var(--color-ink)] tracking-tight flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
-          {title}
-        </h3>
-        {month && <span className="text-[10px] uppercase tracking-wider text-[var(--color-primary)]/80 font-body font-semibold">{month}</span>}
+    <div className="relative surface-card rounded-xl p-5 min-w-0">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-2 min-w-0">
+          <h3 className="font-display font-semibold text-base text-ink-primary tracking-tight truncate">
+            {title}
+          </h3>
+          {summary && (
+            <button
+              type="button"
+              onClick={() => setShowInfo((v) => !v)}
+              onMouseEnter={() => setShowInfo(true)}
+              onMouseLeave={() => setShowInfo(false)}
+              onFocus={() => setShowInfo(true)}
+              onBlur={() => setShowInfo(false)}
+              aria-label={`About ${title}`}
+              className="text-ink-muted hover:text-ink-primary transition-colors shrink-0 p-0.5 rounded cursor-pointer"
+            >
+              <Info size={13} />
+            </button>
+          )}
+        </div>
+        {month && (
+          <span className="text-xs text-ink-muted shrink-0 whitespace-nowrap">
+            {month}
+          </span>
+        )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 bg-[var(--color-paper-2)]/60 border border-[var(--border-subtle)] rounded-lg p-3">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <div className="text-[10px] uppercase tracking-wider text-[var(--color-primary)]/70 font-body font-medium mb-0.5">{s.label}</div>
-            <div className={`font-display font-bold text-[16px] tracking-tight ${s.toneClass || "text-[var(--color-ink)]"}`}>{s.value}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="h-[190px]">{children}</div>
-
-      {summary && (
+      {summary && showInfo && (
         <div
-          className="pointer-events-none absolute left-0 right-0 top-full mt-2 z-30
-                     opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
-                     transition-all duration-200"
+          role="tooltip"
+          className="absolute left-5 right-5 top-12 z-40 rounded-lg px-3.5 py-2.5 text-xs leading-relaxed text-ink-secondary shadow-xl border"
+          style={{
+            backgroundColor: "var(--bg-elevated)",
+            borderColor: "var(--border-strong)",
+          }}
         >
-          <div className="bg-[var(--color-paper-2)] border border-[var(--border-highlight)] rounded-xl px-4 py-3 text-[12.5px] text-[var(--color-ink)] font-body leading-relaxed shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_15px_var(--glow-primary)]">
-            {summary}
-          </div>
+          {summary}
         </div>
       )}
+
+      <div
+        className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-3 mb-4 pb-4 border-b"
+        style={{ borderColor: "var(--border-subtle)" }}
+      >
+        {stats.map((s) => {
+          const valTone =
+            s.toneClass === "text-sage"
+              ? "text-positive"
+              : s.toneClass === "text-rust"
+              ? "text-negative"
+              : s.toneClass === "text-brass"
+              ? "text-accent"
+              : "text-ink-primary";
+          return (
+            <div key={s.label} className="min-w-0">
+              <div className="text-xs text-ink-muted mb-0.5 truncate">{s.label}</div>
+              <div className={`font-mono-tab font-semibold text-base tracking-tight truncate ${valTone}`}>
+                {s.value}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="h-[195px] min-w-0">{children}</div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { totalAssets, netWorth, monthlyExpenseTotal, savingsRate, n } from "./calc";
-import { parseMonthLabel } from "./xirr";
+import { parseMonthLabel, sortMonthsAsc } from "./months";
 
 function computeRow(rec) {
   return { ...rec, assets: totalAssets(rec), net: netWorth(rec) };
@@ -22,7 +22,7 @@ function metricSet(rec, expenseMonthly, expenseFixed) {
 /** Compares the latest tracked month against the month immediately before it. */
 export function getMoMComparison(monthly, expenseMonthly, expenseFixed) {
   if (monthly.length < 2) return null;
-  const rows = monthly.map(computeRow);
+  const rows = sortMonthsAsc(monthly).map(computeRow);
   const latest = rows[rows.length - 1];
   const prev = rows[rows.length - 2];
   return buildComparison(latest, prev, expenseMonthly, expenseFixed);
@@ -35,7 +35,7 @@ export function getMoMComparison(monthly, expenseMonthly, expenseFixed) {
  */
 export function getYoYComparison(monthly, expenseMonthly, expenseFixed) {
   if (monthly.length < 2) return null;
-  const rows = monthly.map(computeRow);
+  const rows = sortMonthsAsc(monthly).map(computeRow);
   const latest = rows[rows.length - 1];
   const latestDate = parseMonthLabel(latest.month);
   if (!latestDate) return null;

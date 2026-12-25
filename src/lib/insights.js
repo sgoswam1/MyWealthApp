@@ -1,9 +1,12 @@
 import { totalAssets, netWorth, monthlyExpenseTotal, n } from "./calc";
 import { assetReturn } from "./xirr";
+import { sortMonthsAsc } from "./months";
 
 export function computeInsights(state) {
   const { monthly, expenseFixed, expenseMonthly, insurance } = state;
-  const rows = monthly.map((r) => ({ ...r, assets: totalAssets(r), net: netWorth(r) }));
+  const ordered = sortMonthsAsc(monthly);
+  if (!ordered.length) return null;
+  const rows = ordered.map((r) => ({ ...r, assets: totalAssets(r), net: netWorth(r) }));
   const first = rows[0];
   const latest = rows[rows.length - 1];
 

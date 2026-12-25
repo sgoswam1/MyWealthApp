@@ -1,30 +1,57 @@
-export default function ChartCard({ title, note, summary, children, className = "" }) {
-  return (
-    <div
-      className={`relative z-0 hover:z-40 group glass-card rounded-2xl border border-[var(--border-subtle)]
-                  hover:border-[var(--border-highlight)] p-5 flex flex-col cursor-pointer transition-all duration-200
-                  hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_var(--glow-primary)] ${className}`}
-    >
-      <div className="flex items-baseline justify-between mb-3">
-        <h3 className="font-display font-bold text-[18px] text-[var(--color-ink)] tracking-tight flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
-          {title}
-        </h3>
-        {note && <span className="text-[10px] uppercase tracking-wider text-[var(--color-primary)]/80 font-body font-semibold">{note}</span>}
-      </div>
-      <div className="h-[280px]">{children}</div>
+import { useState } from "react";
+import { Info } from "lucide-react";
 
-      {summary && (
+export default function ChartCard({ title, note, summary, action, height = 265, children, className = "" }) {
+  const [showInfo, setShowInfo] = useState(false);
+
+  return (
+    <div className={`relative surface-card rounded-xl p-5 flex flex-col min-w-0 ${className}`}>
+      <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <h3 className="font-display font-semibold text-base text-ink-primary tracking-tight truncate">
+            {title}
+          </h3>
+          {summary && (
+            <button
+              type="button"
+              onClick={() => setShowInfo((v) => !v)}
+              onMouseEnter={() => setShowInfo(true)}
+              onMouseLeave={() => setShowInfo(false)}
+              onFocus={() => setShowInfo(true)}
+              onBlur={() => setShowInfo(false)}
+              aria-label={`About ${title}`}
+              className="text-ink-muted hover:text-ink-primary transition-colors shrink-0 p-0.5 rounded cursor-pointer"
+            >
+              <Info size={13} />
+            </button>
+          )}
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {action}
+          {note && !action && (
+            <span className="text-xs text-ink-muted whitespace-nowrap">
+              {note}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {summary && showInfo && (
         <div
-          className="pointer-events-none absolute left-0 right-0 top-full mt-2 z-30
-                     opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
-                     transition-all duration-200"
+          role="tooltip"
+          className="absolute left-5 right-5 top-12 z-40 rounded-lg px-3.5 py-2.5 text-xs leading-relaxed text-ink-secondary shadow-xl border"
+          style={{
+            backgroundColor: "var(--bg-elevated)",
+            borderColor: "var(--border-strong)",
+          }}
         >
-          <div className="bg-[var(--color-paper-2)] border border-[var(--border-highlight)] rounded-xl px-4 py-3 text-[12.5px] text-[var(--color-ink)] font-body leading-relaxed shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_15px_var(--glow-primary)]">
-            {summary}
-          </div>
+          {summary}
         </div>
       )}
+
+      <div style={{ height: `${height}px` }} className="min-w-0">
+        {children}
+      </div>
     </div>
   );
 }

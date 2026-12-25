@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { Sparkles, LayoutDashboard, Lightbulb, Table2, Receipt, ShieldCheck, TrendingUp, Download, RotateCcw, Loader2 } from "lucide-react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { Download, RotateCcw, Loader2, CheckCircle2 } from "lucide-react";
 import { useLedgerStore } from "./lib/storage";
 import { exportWorkbook } from "./lib/exportExcel";
 import { seedMonthly, seedExpenseFixed, seedExpenseMonthly, seedInsurance } from "./data/seed";
 import { DEFAULT_PROJECTION_SETTINGS } from "./lib/projections";
-import { useTheme } from "./lib/theme";
 import ThemeSelector from "./components/ThemeSelector";
-import SyncSetup from "./components/SyncSetup";
 import SyncMenu from "./components/SyncMenu";
+import SyncSetup from "./components/SyncSetup";
+import ConfirmModal from "./components/ConfirmModal";
 import Dashboard from "./pages/Dashboard";
 import Insights from "./pages/Insights";
 import MonthlyTracker from "./pages/MonthlyTracker";
@@ -24,29 +24,51 @@ const DEFAULTS = {
 };
 
 const TABS = [
-  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { key: "insights", label: "Insights", icon: Lightbulb },
-  { key: "tracker", label: "Monthly Tracker", icon: Table2 },
-  { key: "expenses", label: "Expenses", icon: Receipt },
-  { key: "insurance", label: "Insurance", icon: ShieldCheck },
-  { key: "projections", label: "Projections", icon: TrendingUp },
+  { key: "dashboard", label: "Dashboard" },
+  { key: "insights", label: "Insights" },
+  { key: "tracker", label: "Tracker" },
+  { key: "expenses", label: "Expenses" },
+  { key: "insurance", label: "Insurance" },
+  { key: "projections", label: "Projections" },
 ];
 
 export default function App() {
-  const { theme } = useTheme();
   const {
     state, update, resetAll,
     cloud, phase, accessCode, syncStatus, syncError,
     createCode, tryExistingCode, createWithCode, changeCode,
   } = useLedgerStore(DEFAULTS);
-  const [tab, setTab] = useState("dashboard");
 
-  if (phase === "checking") {
+  const [tab, setTab] = useState("dashboard");
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+
+  const notify = useCallback((message) => {
+    setToast(message);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2800);
+  }, []);
+
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  const handleExport = () => {
+    exportWorkbook(state);
+    notify("Excel workbook exported.");
+  };
+
+  const handleConfirmReset = () => {
+    resetAll();
+    setConfirmReset(false);
+    notify("Ledger reset to sample data.");
+  };
+
+  if (phase === "checking" || (cloud && phase === "loading")) {
     return (
-      <div className="min-h-screen bg-[var(--color-paper)] flex items-center justify-center">
-        <div className="flex items-center gap-2.5 text-[var(--color-ink-muted)] font-body text-sm">
-          <Loader2 size={16} className="animate-spin" />
-          Loading your ledger&hellip;
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--bg-canvas)" }}>
+        <div className="flex items-center gap-2.5 text-ink-muted font-body text-sm">
+          <Loader2 size={16} className="animate-spin text-accent" />
+          Loading your ledger...
         </div>
       </div>
     );
@@ -56,128 +78,147 @@ export default function App() {
     return <SyncSetup createCode={createCode} tryExistingCode={tryExistingCode} createWithCode={createWithCode} />;
   }
 
-  if (cloud && phase === "loading") {
-    return (
-      <div className="min-h-screen bg-[var(--color-paper)] flex items-center justify-center">
-        <div className="flex items-center gap-2.5 text-[var(--color-ink-muted)] font-body text-sm">
-          <Loader2 size={16} className="animate-spin" />
-          Loading your ledger&hellip;
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] transition-colors duration-300">
-      <header
-        style={{
-          backgroundColor: theme.isDark ? "rgba(10, 14, 26, 0.85)" : "rgba(255, 255, 255, 0.88)",
-          borderColor: theme.isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)",
-        }}
-        className="border-b backdrop-blur-xl sticky top-0 z-50 transition-colors duration-300"
-      >
-        <div className="max-w-7xl mx-auto px-4 md:px-8 pt-5 pb-0">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-3">
-              <div
-                style={{ backgroundColor: theme.primary, boxShadow: `0 0 20px ${theme.glow}` }}
-                className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300"
-              >
-                <Sparkles size={18} className="text-slate-950" strokeWidth={2.5} />
-              </div>
-              <div>
-                <div style={{ color: theme.primary }} className="text-[10px] uppercase tracking-[0.3em] font-body font-semibold">
-                  Personal Ledger
-                </div>
-                <div className="font-display font-bold text-[20px] tracking-tight flex items-center gap-1.5" style={{ color: theme.textPrimary }}>
-                  Wealth<span style={{ color: theme.primary }} className="neon-text-green">App</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <ThemeSelector />
+    <div className="min-h-screen flex flex-col">
+      {/* Compact single-row desktop header, gentle horizontal scroll nav on mobile */}
+      <header className="surface-header sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="h-14 flex items-center justify-between gap-4 md:gap-8">
+            {/* Zone 1: Brand wordmark */}
+            <button
+              type="button"
+              onClick={() => setTab("dashboard")}
+              className="font-display font-bold text-lg text-ink-primary tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Wealth<span className="text-accent">App</span>
+            </button>
 
-              {cloud && (
-                <SyncMenu accessCode={accessCode} syncStatus={syncStatus} syncError={syncError} changeCode={changeCode} />
-              )}
-
-              <button
-                onClick={() => exportWorkbook(state)}
-                style={{
-                  color: theme.primary,
-                  borderColor: `${theme.primary}40`,
-                }}
-                className="flex items-center gap-1.5 text-[12.5px] font-body font-semibold
-                           glass-card border rounded-full px-4 py-2 
-                           transition-all duration-200 hover:shadow-[0_0_15px_rgba(16,185,129,0.25)] cursor-pointer"
-              >
-                <Download size={13} />
-                Export
-              </button>
-
-              <button
-                onClick={() => { if (confirm("Reset all data back to the original sample? This clears anything you've typed.")) resetAll(); }}
-                className="flex items-center gap-1.5 text-[12.5px] text-slate-400 hover:text-slate-200 font-body font-medium
-                           px-3 py-2 rounded-full transition-colors cursor-pointer hover:bg-slate-800/40"
-              >
-                <RotateCcw size={12} />
-                Reset
-              </button>
-            </div>
-          </div>
-
-          <nav className="flex gap-1 mt-5 pb-3 overflow-x-auto">
-            <div className="flex gap-1.5 glass-card border rounded-full p-1.5 backdrop-blur-xl shadow-inner">
+            {/* Zone 2: Desktop primary navigation */}
+            <nav aria-label="Primary" className="hidden md:flex items-center gap-1 lg:gap-2 min-w-0">
               {TABS.map((t) => {
-                const Icon = t.icon;
                 const active = tab === t.key;
                 return (
                   <button
                     key={t.key}
+                    type="button"
                     onClick={() => setTab(t.key)}
-                    style={
-                      active
-                        ? {
-                            backgroundColor: theme.primary,
-                            color: "#020617",
-                            boxShadow: `0 0 18px ${theme.glow}`,
-                          }
-                        : {}
-                    }
-                    className={`px-4 py-2 text-[13px] font-body font-semibold whitespace-nowrap rounded-full
-                                transition-all duration-200 flex items-center gap-2 cursor-pointer
-                      ${active
-                        ? "font-bold"
-                        : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"}`}
+                    className={`relative px-3 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                      active ? "text-ink-primary" : "text-ink-muted hover:text-ink-primary"
+                    }`}
                   >
-                    <Icon size={14} strokeWidth={active ? 2.5 : 2} />
                     {t.label}
+                    {active && (
+                      <span
+                        className="absolute left-3 right-3 -bottom-[14px] h-[2px] rounded-full"
+                        style={{ backgroundColor: "var(--accent)" }}
+                      />
+                    )}
                   </button>
                 );
               })}
+            </nav>
+
+            {/* Zone 3: Actions */}
+            <div className="flex items-center gap-2 shrink-0">
+              <ThemeSelector />
+              {cloud && (
+                <SyncMenu
+                  accessCode={accessCode}
+                  syncStatus={syncStatus}
+                  syncError={syncError}
+                  changeCode={changeCode}
+                />
+              )}
+              <button
+                type="button"
+                onClick={handleExport}
+                title="Export to Excel"
+                className="btn-secondary flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Download size={14} />
+                <span className="hidden sm:inline">Export</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                title="Reset to sample data"
+                aria-label="Reset data"
+                className="btn-ghost p-2 rounded-lg cursor-pointer shrink-0"
+              >
+                <RotateCcw size={14} />
+              </button>
             </div>
+          </div>
+
+          {/* Mobile tab strip */}
+          <nav
+            aria-label="Mobile sections"
+            className="flex md:hidden items-center gap-1 overflow-x-auto pb-2 -mx-4 px-4"
+          >
+            {TABS.map((t) => {
+              const active = tab === t.key;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setTab(t.key)}
+                  className="px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  style={{
+                    backgroundColor: active ? "var(--accent-soft)" : "transparent",
+                    color: active ? "var(--accent)" : "var(--text-muted)",
+                  }}
+                >
+                  {t.label}
+                </button>
+              );
+            })}
           </nav>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 md:px-8 py-10">
-        {tab === "dashboard" && <Dashboard state={state} />}
-        {tab === "insights" && <Insights state={state} />}
-        {tab === "tracker" && <MonthlyTracker state={state} update={update} />}
-        {tab === "expenses" && <Expenses state={state} update={update} />}
-        {tab === "insurance" && <Insurance state={state} update={update} />}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8">
+        {tab === "dashboard" && <Dashboard state={state} onNavigate={setTab} />}
+        {tab === "insights" && <Insights state={state} onNavigate={setTab} />}
+        {tab === "tracker" && <MonthlyTracker state={state} update={update} onNotify={notify} />}
+        {tab === "expenses" && <Expenses state={state} update={update} onNotify={notify} />}
+        {tab === "insurance" && <Insurance state={state} update={update} onNotify={notify} />}
         {tab === "projections" && <Projections state={state} update={update} />}
       </main>
 
-      <footer className="max-w-7xl mx-auto px-4 md:px-8 pb-10 pt-2">
-        <div className="stitch-rule mb-4" />
-        <p className="text-[11px] text-slate-400/60 font-body">
-          {cloud
-            ? "Synced to your access code via Supabase. Anyone with that code can see this ledger \u2014 keep it private."
-            : "Everything here is stored only in this browser (localStorage) \u2014 nothing is sent anywhere. Add Supabase sync (see README) to share this ledger across devices."}
-        </p>
+      <footer className="max-w-7xl w-full mx-auto px-4 md:px-8 pb-8 pt-4">
+        <div className="border-t pt-4" style={{ borderColor: "var(--border-subtle)" }}>
+          <p className="text-xs text-ink-muted font-body">
+            {cloud
+              ? "Synced across devices using your private access code."
+              : "Stored locally in this browser. Use Export anytime to back up your data to Excel."}
+          </p>
+        </div>
       </footer>
+
+      <ConfirmModal
+        open={confirmReset}
+        title="Reset all data?"
+        message="This will restore all tabs back to the original sample ledger and erase any entries you have added."
+        confirmLabel="Reset ledger"
+        destructive
+        onConfirm={handleConfirmReset}
+        onCancel={() => setConfirmReset(false)}
+      />
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-[110] flex items-center gap-2 px-4 py-2.5 rounded-lg border shadow-xl text-sm font-medium text-ink-primary animate-toast-in"
+          style={{
+            backgroundColor: "var(--bg-elevated)",
+            borderColor: "var(--accent-border)",
+          }}
+        >
+          <CheckCircle2 size={15} className="text-accent shrink-0" />
+          <span>{toast}</span>
+        </div>
+      )}
     </div>
   );
 }
-

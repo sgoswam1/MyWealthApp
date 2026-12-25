@@ -11,61 +11,74 @@ function fmtValue(label, value) {
 export default function ComparisonTable({ title, note, data }) {
   if (!data) {
     return (
-      <div className="glass-card rounded-2xl border border-[var(--border-subtle)] p-5">
-        <h3 className="font-display font-bold text-[18px] text-[var(--color-ink)] tracking-tight mb-1 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
+      <div className="surface-card rounded-xl p-5">
+        <h3 className="font-display font-semibold text-base text-ink-primary tracking-tight mb-1">
           {title}
         </h3>
-        <p className="text-sm text-[var(--color-ink-muted)]/80 font-body mt-3">Not enough history tracked yet to show this comparison.</p>
+        <p className="text-sm text-ink-muted font-body mt-2">
+          Not enough history tracked yet to show this comparison.
+        </p>
+        {note && <p className="text-xs text-ink-muted font-body mt-1.5">{note}</p>}
       </div>
     );
   }
 
   return (
-    <div className="glass-card rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--border-highlight)] transition-all p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
-      <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-display font-bold text-[18px] text-[var(--color-ink)] tracking-tight flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--glow-primary)]" />
+    <div className="surface-card rounded-xl p-5 min-w-0">
+      <div className="flex items-baseline justify-between gap-2 mb-4 flex-wrap">
+        <h3 className="font-display font-semibold text-base text-ink-primary tracking-tight">
           {title}
         </h3>
-        <span className="text-[10px] uppercase tracking-wider text-[var(--color-primary)] font-body font-semibold">
+        <span className="text-xs text-ink-muted whitespace-nowrap">
           {data.currentMonth} vs {data.priorMonth}
         </span>
       </div>
       <div className="overflow-x-auto">
-      <table className="w-full text-[13px] min-w-[420px]">
-        <thead>
-          <tr className="border-b border-[var(--border-subtle)]">
-            <th className="text-left font-body font-semibold text-[var(--color-primary)]/80 text-[10.5px] uppercase tracking-wider pb-2.5">Metric</th>
-            <th className="text-right font-body font-semibold text-[var(--color-primary)]/80 text-[10.5px] uppercase tracking-wider pb-2.5">{data.currentMonth}</th>
-            <th className="text-right font-body font-semibold text-[var(--color-primary)]/80 text-[10.5px] uppercase tracking-wider pb-2.5">{data.priorMonth}</th>
-            <th className="text-right font-body font-semibold text-[var(--color-primary)]/80 text-[10.5px] uppercase tracking-wider pb-2.5">Change</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[var(--border-subtle)]">
-          {data.rows.map((row) => {
-            const positive = row.change !== null && row.change > 0;
-            const negative = row.change !== null && row.change < 0;
-            const toneClass = positive ? "text-emerald-400 drop-shadow-[0_0_6px_rgba(16,185,129,0.3)]" : negative ? "text-rose-400 drop-shadow-[0_0_6px_rgba(244,63,94,0.3)]" : "text-[var(--color-ink-muted)]";
-            return (
-              <tr key={row.label} className="hover:bg-[var(--color-paper-2)]/40 transition-colors">
-                <td className="py-2.5 font-body text-[var(--color-ink)]/90">{row.label}</td>
-                <td className="py-2.5 text-right font-mono-tab text-[var(--color-ink)] font-medium">{fmtValue(row.label, row.current)}</td>
-                <td className="py-2.5 text-right font-mono-tab text-[var(--color-ink-muted)]">{fmtValue(row.label, row.previous)}</td>
-                <td className={`py-2.5 text-right font-mono-tab font-semibold ${toneClass}`}>
-                  {row.change === null
-                    ? "\u2014"
-                    : `${positive ? "+" : ""}${fmtValue(row.label, row.change)}${
-                        row.changePct !== null ? ` (${fmtPct(row.changePct, 1)})` : ""
-                      }`}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+        <table className="w-full text-[13px] min-w-[420px]">
+          <thead>
+            <tr className="border-b" style={{ borderColor: "var(--border-subtle)" }}>
+              <th className="text-left font-medium text-ink-muted text-xs pb-2.5 pr-3">Metric</th>
+              <th className="text-right font-medium text-ink-muted text-xs pb-2.5 px-2">{data.currentMonth}</th>
+              <th className="text-right font-medium text-ink-muted text-xs pb-2.5 px-2">{data.priorMonth}</th>
+              <th className="text-right font-medium text-ink-muted text-xs pb-2.5 pl-2">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.rows.map((row) => {
+              const positive = row.change !== null && row.change > 0;
+              const negative = row.change !== null && row.change < 0;
+              const toneClass = positive
+                ? "text-positive"
+                : negative
+                ? "text-negative"
+                : "text-ink-muted";
+              return (
+                <tr
+                  key={row.label}
+                  className="border-b last:border-b-0 transition-colors"
+                  style={{ borderColor: "var(--border-subtle)" }}
+                >
+                  <td className="py-2.5 pr-3 font-body text-ink-secondary">{row.label}</td>
+                  <td className="py-2.5 px-2 text-right font-mono-tab text-ink-primary font-medium">
+                    {fmtValue(row.label, row.current)}
+                  </td>
+                  <td className="py-2.5 px-2 text-right font-mono-tab text-ink-muted">
+                    {fmtValue(row.label, row.previous)}
+                  </td>
+                  <td className={`py-2.5 pl-2 text-right font-mono-tab font-medium whitespace-nowrap ${toneClass}`}>
+                    {row.change === null
+                      ? "\u2014"
+                      : `${positive ? "+" : ""}${fmtValue(row.label, row.change)}${
+                          row.changePct !== null ? ` (${fmtPct(row.changePct, 1)})` : ""
+                        }`}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
-      {note && <p className="text-xs text-[var(--color-ink-muted)]/80 font-body mt-3.5">{note}</p>}
+      {note && <p className="text-xs text-ink-muted font-body mt-3">{note}</p>}
     </div>
   );
 }

@@ -3,9 +3,10 @@ import {
   ASSET_FIELDS, totalAssets, netWorth, mfProfit, stocksProfit,
   amortizedMonthly, monthlyExpenseTotal, savingsRate, n,
 } from "./calc";
+import { sortMonthsAsc, sortMonthsDesc } from "./months";
 
 function monthRows(state) {
-  return state.monthly.map((r) => ({
+  return sortMonthsDesc(state.monthly).map((r) => ({
     Month: r.month,
     "Property (Tracked) Rs L": n(r.propertyTracked),
     "Property (Other) Rs L": n(r.propertyOther),
@@ -29,9 +30,10 @@ function monthRows(state) {
 }
 
 function dashboardRows(state) {
-  const rows = state.monthly.map((r) => ({ ...r, assets: totalAssets(r), net: netWorth(r) }));
+  const rows = sortMonthsAsc(state.monthly).map((r) => ({ ...r, assets: totalAssets(r), net: netWorth(r) }));
   const latest = rows[rows.length - 1];
   const prev = rows[rows.length - 2];
+  if (!latest) return { summary: [], allocation: [], expenseSplit: [] };
   const momChange = prev ? latest.net - prev.net : "";
   const latestExpRec = state.expenseMonthly.find((e) => e.month === latest.month);
   const expTotal = monthlyExpenseTotal(latestExpRec, state.expenseFixed);
@@ -91,7 +93,7 @@ export function exportWorkbook(state) {
     "Monthly Equivalent (Rs)": n(i.annualAmount) / 12, Notes: i.notes || "",
   }));
   const amortized = amortizedMonthly(state.expenseFixed);
-  const monthlyRows = state.expenseMonthly.map((e) => ({
+  const monthlyRows = sortMonthsDesc(state.expenseMonthly).map((e) => ({
     Month: e.month, "Rent (Rs)": e.rent ?? "", "EMI (Rs)": e.emi ?? "",
     "Groceries+Travel+Other (Rs)": e.groceries ?? "",
     "Amortised Annual (Rs)": amortized,

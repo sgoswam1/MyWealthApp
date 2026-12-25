@@ -68,4 +68,42 @@ export function fmtPct(v, digits = 1) {
   return `${(v * 100).toFixed(digits)}%`;
 }
 
+/** Formats Rs Lakhs compactly, switching to Crores at >= 100L (e.g. 156.3L -> ₹1.56Cr). */
+export function fmtCompactL(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "\u2014";
+  const num = Number(v);
+  const sign = num < 0 ? "-" : "";
+  const abs = Math.abs(num);
+  if (abs >= 100) {
+    return `${sign}\u20b9${(abs / 100).toFixed(abs >= 1000 ? 1 : 2)}Cr`;
+  }
+  return `${sign}\u20b9${abs.toFixed(abs >= 10 ? 1 : 2)}L`;
+}
+
+/** Formats Rs Lakhs concisely for chart axes. */
+export function fmtAxisL(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "";
+  const num = Number(v);
+  const sign = num < 0 ? "-" : "";
+  const abs = Math.abs(num);
+  if (abs === 0) return "0";
+  if (abs >= 100) {
+    return `${sign}${(abs / 100).toFixed(abs >= 1000 ? 0 : 1)}Cr`;
+  }
+  return `${sign}${abs >= 10 ? Math.round(abs) : abs.toFixed(1)}L`;
+}
+
+/** Formats raw Rupees concisely for chart axes (e.g. 50000 -> ₹50k, 150000 -> ₹1.5L, 15000000 -> ₹1.5Cr). */
+export function fmtAxisRs(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "";
+  const num = Number(v);
+  const sign = num < 0 ? "-" : "";
+  const abs = Math.abs(num);
+  if (abs === 0) return "0";
+  if (abs >= 10000000) return `${sign}\u20b9${(abs / 10000000).toFixed(abs >= 100000000 ? 0 : 1)}Cr`;
+  if (abs >= 100000) return `${sign}\u20b9${(abs / 100000).toFixed(abs >= 1000000 ? 0 : 1)}L`;
+  if (abs >= 1000) return `${sign}\u20b9${Math.round(abs / 1000)}k`;
+  return `${sign}\u20b9${Math.round(abs)}`;
+}
+
 export { n };

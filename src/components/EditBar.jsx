@@ -1,31 +1,41 @@
-export default function EditBar({ editing, onEdit, onSave, onReset }) {
+import { Pencil, Check, X } from "lucide-react";
+
+export default function EditBar({ editing, onEdit, onSave, onReset, label = "Edit table", extra }) {
   return (
-    <div className="flex items-center gap-2.5 mb-5">
+    <div className="flex items-center gap-2.5 flex-wrap">
       {!editing ? (
         <button
+          type="button"
           onClick={onEdit}
-          className="font-body text-sm bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-slate-950 px-5 py-2.5 rounded-full font-bold
-                     shadow-[0_0_20px_var(--glow-primary)] hover:shadow-[0_0_25px_var(--glow-primary)] transition-all cursor-pointer"
+          className="btn-secondary flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
         >
-          Edit
+          <Pencil size={14} />
+          {label}
         </button>
       ) : (
         <>
           <button
+            type="button"
             onClick={onSave}
-            className="font-body text-sm bg-[var(--color-primary-hover)] hover:brightness-110 text-slate-950 px-5 py-2.5 rounded-full font-bold shadow-[0_0_15px_var(--glow-primary)] transition-all cursor-pointer"
+            className="btn-primary flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
           >
+            <Check size={14} />
             Save changes
           </button>
           <button
+            type="button"
             onClick={onReset}
-            className="font-body text-sm glass-card border border-[var(--border-subtle)] hover:border-[var(--border-highlight)] text-[var(--color-ink)]/80 hover:text-[var(--color-ink)] px-5 py-2.5 rounded-full font-medium transition-colors cursor-pointer"
+            className="btn-secondary flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
           >
-            Reset to last saved
+            <X size={14} />
+            Cancel
           </button>
-          <span className="text-[11px] text-[var(--color-primary)] font-body ml-1 font-semibold animate-pulse">Editing &mdash; changes aren&rsquo;t saved yet</span>
+          <span className="text-xs text-accent font-medium ml-1 whitespace-nowrap">
+            Unsaved edits
+          </span>
         </>
       )}
+      {extra}
     </div>
   );
 }

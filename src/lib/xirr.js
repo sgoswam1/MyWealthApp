@@ -2,6 +2,9 @@
 // dated cash flows is 0. Uses Newton-Raphson with a bisection fallback.
 // cashFlows: [{ date: Date, amount: number }] - negative = money going out
 // of your pocket (invested), positive = money coming back (current value).
+import { parseMonthLabel, sortMonthsAsc } from "./months";
+
+export { parseMonthLabel };
 
 const MS_PER_YEAR = 365 * 24 * 60 * 60 * 1000;
 
@@ -67,20 +70,6 @@ export function xirr(cashFlows) {
   return rate;
 }
 
-const MONTH_MAP = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-
-/** Parses month labels like "Jul-26" or "Sep-25 (Open)" into a Date. Returns null if unparseable. */
-export function parseMonthLabel(label) {
-  if (!label) return null;
-  const clean = String(label).replace(/\s*\(.*\)\s*$/, "").trim();
-  const match = clean.match(/^([A-Za-z]{3})-(\d{2,4})$/);
-  if (!match) return null;
-  const month = MONTH_MAP[match[1].slice(0, 1).toUpperCase() + match[1].slice(1, 3).toLowerCase()];
-  if (month === undefined) return null;
-  let year = parseInt(match[2], 10);
-  if (year < 100) year += 2000;
-  return new Date(year, month, 1);
-}
 
 /**
  * Builds a cash-flow series for one asset from Monthly Tracker rows:
@@ -90,9 +79,10 @@ export function parseMonthLabel(label) {
  * skipped (not treated as zero).
  */
 export function buildAssetCashFlows(monthly, investedKey, currentKey) {
+  const ordered = sortMonthsAsc(monthly);
   const flows = [];
   let prevInvested = null;
-  for (const r of monthly) {
+  for (const r of ordered) {
     const invested = r[investedKey];
     if (invested === null || invested === undefined || invested === "") continue;
     const date = parseMonthLabel(r.month);
@@ -102,7 +92,7 @@ export function buildAssetCashFlows(monthly, investedKey, currentKey) {
     if (delta !== 0) flows.push({ date, amount: -delta * 100000 });
     prevInvested = Number(invested);
   }
-  const latest = monthly[monthly.length - 1];
+  const latest = ordered[ordered.length - 1];
   const currentVal = latest ? Number(latest[currentKey]) || 0 : 0;
   const latestDate = latest ? parseMonthLabel(latest.month) : null;
   if (currentVal > 0 && latestDate) {
@@ -117,11 +107,12 @@ export function buildAssetCashFlows(monthly, investedKey, currentKey) {
  * absolute return (current - invested) / invested using the latest month.
  */
 export function assetReturn(monthly, investedKey, currentKey) {
-  const flows = buildAssetCashFlows(monthly, investedKey, currentKey);
+  const ordered = sortMonthsAsc(monthly);
+  const flows = buildAssetCashFlows(ordered, investedKey, currentKey);
   const rate = xirr(flows);
   if (rate !== null) return { value: rate, method: "xirr" };
 
-  const latest = monthly[monthly.length - 1];
+  const latest = ordered[ordered.length - 1];
   const invested = latest ? latest[investedKey] : null;
   const current = latest ? Number(latest[currentKey]) || 0 : 0;
   if (invested === null || invested === undefined || Number(invested) === 0) {
